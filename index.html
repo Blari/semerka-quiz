@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Великолепная Семёрка — Квиз по чату (2021–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0917;
+      --bg-card: rgba(24, 21, 43, 0.86);
+      --bg-card-strong: #1b1733;
+      --border: rgba(154, 134, 255, 0.22);
+      --border-strong: rgba(154, 134, 255, 0.45);
+      --text: #f5f3ff;
+      --muted: #a9a2cc;
+      --viber: #7c5cff;
+      --viber-glow: rgba(124, 92, 255, 0.35);
+      --cyan: #2de2e6;
+      --gold: #ffd166;
+      --pink: #ff5c8a;
+      --green: #2ee59d;
+      --red: #ff5c77;
+      --viber-bubble-in: #242632;
+      --viber-bubble-out: #5d47c8;
+      --viber-name: #9e8cff;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient glowing background */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.32;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: #7c5cff; top: -180px; left: -120px; }
+    .orb-2 { width: 460px; height: 460px; background: #ff5c8a; bottom: -160px; right: -100px; animation-delay: -6s; }
+    .orb-3 { width: 380px; height: 380px; background: #2de2e6; top: 45%; left: 55%; opacity: 0.16; animation-delay: -11s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .brand-pill:hover { border-color: var(--viber); background: rgba(124, 92, 255, 0.22); }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn:hover { border-color: var(--viber); transform: translateY(-1px); }
+    .icon-btn.active { background: rgba(124, 92, 255, 0.26); border-color: var(--viber); }
+
+    /* Screens */
+    .screen { display: none; animation: fadeIn 0.35s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -0.02em; }
+
+    /* Hero Start Screen */
+    .hero {
+      text-align: center;
+      padding: 36px 26px 32px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(124,92,255,0.22), rgba(255,92,138,0.18));
+      border: 1px solid rgba(255,209,102,0.35);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 10%, #d8ccff 55%, #ffd166 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0 auto 28px;
+      max-width: 720px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+    .stat-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Setup Grid */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    .setup-panel {
+      background: rgba(12, 10, 24, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .setup-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .seg-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.18s;
+      text-align: center;
+    }
+    .seg-btn:hover { border-color: var(--viber); }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--viber), #5a3ee0);
+      border-color: transparent;
+      box-shadow: 0 6px 20px var(--viber-glow);
+    }
+
+    /* Team Setup */
+    .teams-box {
+      margin-top: 14px;
+      display: none;
+    }
+    .teams-box.visible { display: block; }
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .preset-chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 226, 230, 0.35);
+      background: rgba(45, 226, 230, 0.08);
+      color: var(--cyan);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .preset-chip:hover { background: rgba(45, 226, 230, 0.18); }
+    .team-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .team-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(124,92,255,0.2);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .team-tag button {
+      background: none; border: none; color: var(--muted); cursor: pointer; font-size: 15px; line-height: 1;
+    }
+    .team-tag button:hover { color: var(--pink); }
+    .add-team-row {
+      display: flex;
+      gap: 8px;
+    }
+    .add-team-row input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .add-team-row input:focus { border-color: var(--viber); }
+
+    /* Round checkboxes */
+    .round-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .round-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .round-toggle:hover { border-color: var(--viber); }
+    .round-toggle input { accent-color: var(--viber); width: 16px; height: 16px; cursor: pointer; }
+    .round-toggle .rcnt { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+    /* Primary CTA */
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c5cff 0%, #ff5c8a 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 34px;
+      border-radius: 16px;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(124, 92, 255, 0.4);
+      transition: 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 16px 38px rgba(255, 92, 138, 0.4); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 15px 24px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Roster / Legends Drawer Screen */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .legend-card {
+      background: rgba(16, 13, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .legend-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .avatar-circle {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 22px; font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .legend-name { font-weight: 800; font-size: 16px; }
+    .legend-title { font-size: 12px; color: var(--gold); font-weight: 700; }
+    .legend-fact { font-size: 13px; color: var(--muted); }
+    .legend-msgs {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(45, 226, 230, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Round Splash Screen */
+    .round-splash {
+      text-align: center;
+      padding: 48px 28px;
+    }
+    .round-icon-big {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: bounceIn 0.5s ease;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .round-num-label {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .round-splash h2 {
+      font-size: clamp(22px, 4vw, 34px);
+      margin-bottom: 12px;
+    }
+    .round-splash p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+    }
+
+    /* Quiz Screen */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .round-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124,92,255,0.2);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .streak-pill {
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(45, 226, 230, 0.14);
+      border: 1px solid rgba(45, 226, 230, 0.4);
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.visible { display: inline-flex; }
+    .timer-pill.danger {
+      background: rgba(255, 92, 119, 0.22);
+      border-color: var(--red);
+      color: #ff99aa;
+      animation: pulse 0.6s infinite;
+    }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--viber), var(--cyan), var(--pink));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Mini scoreboard in tournament mode */
+    .live-board {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .live-board.visible { display: flex; }
+    .lb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lb-pill.leader {
+      border-color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+    }
+    .lb-pts { color: var(--cyan); font-weight: 800; }
+
+    /* Question Prompt */
+    .q-type-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: clamp(18px, 2.8vw, 24px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+    .q-quote-box {
+      background: linear-gradient(135deg, rgba(36, 38, 50, 0.95), rgba(29, 25, 52, 0.95));
+      border-left: 4px solid var(--viber);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      font-size: clamp(18px, 2.7vw, 23px);
+      font-weight: 700;
+      line-height: 1.45;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .q-quote-meta {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .q-blank {
+      display: inline-block;
+      padding: 1px 12px;
+      border-radius: 8px;
+      background: rgba(255, 209, 102, 0.18);
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Answer Grids */
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 11px;
+    }
+    .friend-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1.5px solid rgba(255,255,255,0.11);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.18s;
+      position: relative;
+    }
+    .friend-btn:hover:not(:disabled) {
+      border-color: var(--viber);
+      background: rgba(124, 92, 255, 0.16);
+      transform: translateY(-2px);
+    }
+    .friend-btn:disabled { cursor: default; }
+    .friend-btn .key-hint {
+      position: absolute;
+      top: 7px; right: 9px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.28);
+      font-weight: 700;
+    }
+    .friend-btn .f-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .friend-btn .f-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+    .friend-btn .f-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.18s;
+      line-height: 1.35;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--viber);
+      background: rgba(124, 92, 255, 0.16);
+      transform: translateY(-2px);
+    }
+    .choice-letter {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: rgba(124,92,255,0.25);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px; color: #dcd2ff;
+      flex-shrink: 0;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .tf-btn {
+      padding: 24px 18px;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.13);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: 'Unbounded', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .tf-btn span.tf-em { font-size: 34px; }
+    .tf-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--cyan); background: rgba(45, 226, 230, 0.1); }
+
+    /* Answer States */
+    .ans-correct {
+      background: rgba(46, 229, 157, 0.2) !important;
+      border-color: var(--green) !important;
+      box-shadow: 0 0 26px rgba(46, 229, 157, 0.3) !important;
+    }
+    .ans-wrong {
+      background: rgba(255, 92, 119, 0.2) !important;
+      border-color: var(--red) !important;
+      opacity: 0.85;
+    }
+    .ans-dim { opacity: 0.4; }
+
+    /* Reveal & Viber Proof Panel */
+    .reveal-panel {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-panel.visible { display: block; }
+    .reveal-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .reveal-verdict {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .reveal-verdict.ok { color: var(--green); }
+    .reveal-verdict.bad { color: var(--pink); }
+    .reveal-verdict.neutral { color: var(--gold); }
+
+    /* Authentic Viber dark chat proof card */
+    .viber-proof {
+      background: #12131a;
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .viber-proof-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .viber-date-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      color: #d7d5e4;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .viber-msgs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .v-bubble {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--viber-bubble-in);
+      align-self: flex-start;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .v-bubble.me {
+      background: var(--viber-bubble-out);
+      align-self: flex-end;
+    }
+    .v-sender {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--viber-name);
+      margin-bottom: 3px;
+    }
+    .v-bubble.me .v-sender { color: #e2d8ff; }
+    .v-time {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-align: right;
+      margin-top: 4px;
+    }
+    .proof-note {
+      font-size: 14px;
+      color: #d9d3f3;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(124,92,255,0.12);
+    }
+
+    /* Tournament point award bar */
+    .award-bar {
+      display: none;
+      background: rgba(255, 209, 102, 0.08);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .award-bar.visible { display: block; }
+    .award-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .award-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .award-chip {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .award-chip.checked {
+      background: rgba(46, 229, 157, 0.25);
+      border-color: var(--green);
+      color: #d8ffef;
+    }
+
+    .next-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Final Screen */
+    .final-hero { text-align: center; padding: 34px 24px; }
+    .trophy { font-size: 72px; margin-bottom: 12px; display: inline-block; animation: bounceIn 0.6s ease; }
+    .final-score-big {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(32px, 6vw, 54px);
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0 8px;
+    }
+    .rank-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(45, 226, 230, 0.14);
+      border: 1px solid rgba(45, 226, 230, 0.4);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .podium-list {
+      max-width: 520px;
+      margin: 18px auto 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+    .podium-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 800;
+    }
+    .podium-row.first {
+      background: linear-gradient(135deg, rgba(255,209,102,0.2), rgba(255,92,138,0.14));
+      border-color: var(--gold);
+    }
+
+    /* Hall of Fame charts */
+    .hof-section {
+      margin-top: 22px;
+      text-align: left;
+    }
+    .hof-section h3 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .bar-bg {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+
+    @media (max-width: 720px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .setup-grid { grid-template-columns: 1fr; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .tf-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+      .bar-row { grid-template-columns: 112px 1fr 44px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-pill" onclick="goHome()" title="На главную">
+        <span class="brand-dot"></span>
+        <span>Великолепная Семёрка • Квиз</span>
+      </div>
+      <div class="top-controls">
+        <button class="icon-btn" id="btn-roster" onclick="toggleRoster()">👥 Участники и статы</button>
+        <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 Звук</button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="screen active">
+      <div class="card hero">
+        <div class="hero-badge">⚡ На основе реального чата Viber • 2021–2026</div>
+        <h1>Великолепная Семёрка:<br/>Кто это сказал?!</h1>
+        <p class="hero-sub">
+          Мы проанализировали всю 5.5-летнюю историю вашей беседы — от самого первого сообщения 7 июля 2021 года
+          до турецких ночей, «Доярки», споров про вид на море и ночных квестов. Посмотрим, как хорошо вы знаете друг друга!
+        </p>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-num">3 470</div>
+            <div class="stat-lbl">сообщений в архиве</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5.5 лет</div>
+            <div class="stat-lbl">7.07.2021 — 12.12.2026</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">35</div>
+            <div class="stat-lbl">проверенных вопросов</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5</div>
+            <div class="stat-lbl">разных раундов</div>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-panel">
+            <div class="setup-title">1. Режим игры и таймер</div>
+            <div class="seg-group" style="margin-bottom: 12px;">
+              <button class="seg-btn active" id="mode-coop" onclick="setMode('coop')">🎉 Вместе на диване</button>
+              <button class="seg-btn" id="mode-teams" onclick="setMode('teams')">🏆 Турнир на очки</button>
+            </div>
+
+            <div class="teams-box" id="teams-box">
+              <div class="preset-row">
+                <button class="preset-chip" onclick="applyPreset('all7')">Все 7 друзей</button>
+                <button class="preset-chip" onclick="applyPreset('families')">По семьям</button>
+                <button class="preset-chip" onclick="applyPreset('gender')">Девочки vs Парни</button>
+              </div>
+              <div class="team-chips" id="team-chips"></div>
+              <div class="add-team-row">
+                <input type="text" id="new-team-input" placeholder="Добавить игрока или команду..." maxlength="24" onkeydown="if(event.key==='Enter')addTeam()" />
+                <button class="icon-btn" onclick="addTeam()">+ Добавить</button>
+              </div>
+            </div>
+
+            <div class="setup-title" style="margin-top: 14px;">Таймер на вопрос</div>
+            <div class="seg-group">
+              <button class="seg-btn active" id="timer-0" onclick="setTimer(0)">Без таймера</button>
+              <button class="seg-btn" id="timer-20" onclick="setTimer(20)">⏱ 20 сек</button>
+              <button class="seg-btn" id="timer-30" onclick="setTimer(30)">⏱ 30 сек</button>
+            </div>
+          </div>
+
+          <div class="setup-panel">
+            <div class="setup-title">2. Какие раунды играем?</div>
+            <div class="round-list" id="round-selector"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-primary" onclick="startQuiz()">🚀 Начать квиз</button>
+          <button class="btn-secondary" onclick="toggleRoster()">📊 Посмотреть досье всех 7 друзей</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROSTER / STATS SCREEN -->
+    <section id="screen-roster" class="screen">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size:22px;">Досье «Великолепной Семёрки»</h2>
+            <p style="color:var(--muted); font-size:14px; margin-top:4px;">Официальные титулы и реальные цифры из переписки 2021–2026</p>
+          </div>
+          <button class="btn-secondary" style="padding:10px 18px;" onclick="closeRoster()">← Назад</button>
+        </div>
+
+        <div class="roster-grid" id="roster-grid"></div>
+
+        <div class="hof-section">
+          <h3>Активность в чате за 5.5 лет (текстовые сообщения)</h3>
+          <div class="bar-chart" id="roster-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUND SPLASH SCREEN -->
+    <section id="screen-round" class="screen">
+      <div class="card round-splash">
+        <div class="round-icon-big" id="splash-icon">💬</div>
+        <div class="round-num-label" id="splash-num">РАУНД 1 ИЗ 5</div>
+        <h2 id="splash-title">Кто это сказал?</h2>
+        <p id="splash-desc">Угадайте автора реальной цитаты из переписки.</p>
+        <button class="btn-primary" onclick="beginCurrentRound()">Поехали! →</button>
+      </div>
+    </section>
+
+    <!-- QUESTION SCREEN -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-meta">
+        <div class="round-pill" id="hud-round">💬 Раунд 1 • 1 / 35</div>
+        <div class="score-hud">
+          <span class="timer-pill" id="hud-timer">⏱ 20</span>
+          <span class="streak-pill" id="hud-streak" style="display:none;">🔥 0</span>
+          <span id="hud-score">Очки: 0</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="live-board" id="live-board"></div>
+
+      <div class="card" id="question-card">
+        <div class="q-type-tag" id="q-type-tag">УГАДАЙ АВТОРА</div>
+        <div class="q-text" id="q-prompt"></div>
+        <div class="q-quote-box" id="q-quote-box" style="display:none;">
+          <div id="q-quote-text"></div>
+          <div class="q-quote-meta" id="q-quote-meta"></div>
+        </div>
+
+        <div id="answers-container"></div>
+
+        <div style="margin-top:14px; display:none; text-align:center;" id="reveal-only-wrap">
+          <button class="btn-secondary" onclick="revealForTeams()">👀 Все готовы — показать правильный ответ!</button>
+        </div>
+
+        <!-- REVEAL & VIBER PROOF -->
+        <div class="reveal-panel" id="reveal-panel">
+          <div class="reveal-banner">
+            <div class="reveal-verdict" id="reveal-verdict">✅ В точку!</div>
+            <div id="reveal-answer-pill" style="font-weight:800; color:var(--gold); font-size:15px;"></div>
+          </div>
+
+          <div class="viber-proof" id="viber-proof"></div>
+
+          <div class="award-bar" id="award-bar">
+            <div class="award-title">🏆 Кто угадал? Отметьте, кому начислить +100 очков:</div>
+            <div class="award-chips" id="award-chips"></div>
+          </div>
+
+          <div class="next-row">
+            <span style="color:var(--muted); font-size:12px;">Enter / Пробел — дальше</span>
+            <button class="btn-primary" style="padding:13px 26px; font-size:14px;" id="btn-next" onclick="nextQuestion()">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SCREEN -->
+    <section id="screen-final" class="screen">
+      <div class="card final-hero">
+        <div class="trophy">🏆</div>
+        <h2 style="font-size: clamp(22px, 4vw, 32px);">Финал квиза!</h2>
+        <div class="final-score-big" id="final-score">0 / 35</div>
+        <div class="rank-badge" id="final-rank">Почётный Сыщик</div>
+        <p id="final-comment" style="color:var(--muted); max-width:540px; margin:0 auto 14px;"></p>
+
+        <div class="podium-list" id="final-podium" style="display:none;"></div>
+
+        <div class="cta-row" style="margin-top:20px;">
+          <button class="btn-primary" onclick="restartFull()">🔄 Сыграть ещё раз</button>
+          <button class="btn-secondary" id="btn-retry-wrong" style="display:none;" onclick="retryWrong()">🎯 Добить ошибки (<span id="wrong-count">0</span>)</button>
+          <button class="btn-secondary" onclick="goHome()">🏠 В меню</button>
+        </div>
+
+        <div class="hof-section" style="margin-top:34px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);">
+          <h3>🏅 Зал славы «Великолепной Семёрки» (2021–2026)</h3>
+          <div class="bar-chart" id="final-bars"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+// ===================== FRIENDS ROSTER =====================
+const FRIENDS = [
+  {
+    id: 'bykov',
+    name: 'Саша Быков',
+    fullName: 'Александр Быков',
+    emoji: '🕵️',
+    color: 'linear-gradient(135deg, #7c5cff, #4a90ff)',
+    barColor: '#7c5cff',
+    msgs: 994,
+    title: 'Главный Эксперт по Форточкам и Сыщик',
+    fact: '994 сообщения (#1 в чате!) и 100% монополия на TikTok — все 24 ссылки за 5.5 лет его. Знает всё про всех и летает на «частном самолёте».'
+  },
+  {
+    id: 'anya',
+    name: 'Аня',
+    fullName: 'Анна Королецкая',
+    emoji: '☀️',
+    color: 'linear-gradient(135deg, #ff5c8a, #ff9a5c)',
+    barColor: '#ff5c8a',
+    msgs: 779,
+    title: 'Министр Счастья и Главный Будильник',
+    fact: 'Автор самого первого сообщения в истории чата (7.07.2021). 82 раза открывала день в чате, 68 утренних сообщений — и всего 3 ночных за 5.5 лет!'
+  },
+  {
+    id: 'andrey',
+    name: 'Андрей',
+    fullName: 'Андрей Королецкий',
+    emoji: '🌙',
+    color: 'linear-gradient(135deg, #2de2e6, #3a7bd5)',
+    barColor: '#2de2e6',
+    msgs: 436,
+    title: 'Почётный Кум и Главный Полуночник',
+    fact: '45 сообщений с полуночи до 5 утра (#1 в чате!) и 0 ссылок за 5.5 лет. Танцор с турками, знаток пауков и автор вопроса «Кстати, а Даша дома?»'
+  },
+  {
+    id: 'rubanov',
+    name: 'Саша Рубанов',
+    fullName: 'Александр Рубанов',
+    emoji: '⚡',
+    color: 'linear-gradient(135deg, #ffd166, #ff7b54)',
+    barColor: '#ffd166',
+    msgs: 426,
+    title: 'Король «!» и Главный по Егерю',
+    fact: '64 сообщения с восклицательным знаком (почти вдвое больше всех!), 21% вопросов. Автор «Миссии День Рождения» и ценитель красивых стен в отелях.'
+  },
+  {
+    id: 'natasha',
+    name: 'Наташа',
+    fullName: 'Любимая Кусака',
+    emoji: '🎬',
+    color: 'linear-gradient(135deg, #2ee59d, #1ea896)',
+    barColor: '#2ee59d',
+    msgs: 313,
+    title: 'Королева YouTube и Острой Иронии',
+    fact: '7 из 9 YouTube-ссылок чата — её. Всегда бьёт точно в цель одной фразой, гроза армрестлинга и стратег по «отбиванию отпуска в казино».'
+  },
+  {
+    id: 'dasha',
+    name: 'Даша',
+    fullName: 'Дарья Быкова',
+    emoji: '✨',
+    color: 'linear-gradient(135deg, #f15bb5, #9b5de5)',
+    barColor: '#f15bb5',
+    msgs: 300,
+    title: 'Дерзкая Искра и Королева Instagram',
+    fact: '#1 по ссылкам в Instagram (11 штук) и самый лаконичный участник (21% односложных сообщений). Чьи ночные смены знает наизусть весь чат!'
+  },
+  {
+    id: 'denis',
+    name: 'Денис',
+    fullName: 'Денис Михалыч Черепок',
+    emoji: '🌵',
+    color: 'linear-gradient(135deg, #00bbf9, #00f5d4)',
+    barColor: '#00bbf9',
+    msgs: 159,
+    title: 'Хранитель Мудрости (он же Пахан)',
+    fact: 'Пишет реже всех (159 сообщений), но самые длинные и меткие тексты в среднем — 44.6 символа! 0 ссылок за 5.5 лет. Режиссёр фильма «Доярка».'
+  }
+];
+
+const FRIEND_MAP = Object.fromEntries(FRIENDS.map(f => [f.id, f]));
+
+// ===================== 5 ROUNDS METADATA =====================
+const ROUNDS = [
+  {
+    id: 1,
+    icon: '💬',
+    name: 'Кто это сказал?',
+    short: 'Цитаты из чата',
+    desc: 'Семь золотых реальных фраз из переписки 2024–2026 годов. По одной легенде на каждого участника «Великолепной Семёрки»!'
+  },
+  {
+    id: 2,
+    icon: '📊',
+    name: 'Чат в цифрах (2021–2026)',
+    short: 'Статистика за 5.5 лет',
+    desc: 'Сухая математика по 3 470 сообщениям за 5.5 лет. Кто спит крепче всех, кто король TikTok, а кто принципиально не шлёт ссылки?'
+  },
+  {
+    id: 3,
+    icon: '🔥',
+    name: 'Легендарные истории',
+    short: 'Угадай героя',
+    desc: 'Вспоминаем главные сюжеты: от озера в 2024-м и поездки в Турцию до «казино» на Немиге и «Миссии День Рождения»!'
+  },
+  {
+    id: 4,
+    icon: '✍️',
+    name: 'Продолжи фразу из чата',
+    short: '4 варианта концовки',
+    desc: 'Начало сообщения реальное, а вот концовку нужно выбрать из 4 вариантов. Осторожно: ваши реальные шутки смешнее любых выдумок!'
+  },
+  {
+    id: 5,
+    icon: '🎭',
+    name: 'Было или выдумка?',
+    short: 'Правда / Ложь',
+    desc: 'Финальный блиц! Я смешал абсолютно реальные безумные моменты из вашего чата со своими выдумками. Сможете отличить?'
+  }
+];
+
+// ===================== 35 VERIFIED QUESTIONS =====================
+const QUESTIONS = [
+  // ---------- ROUND 1: КТО ЭТО СКАЗАЛ? (7) ----------
+  {
+    id: 1, round: 1, type: 'friend',
+    prompt: 'Кто отправил эту легендарную подпись к фоткам из поездки?',
+    quote: '«Думала посуду прикупить, но в музее были против»',
+    quoteMeta: '28 декабря 2025 • 20:44',
+    answer: 'dasha',
+    proofDate: '28 декабря 2025',
+    proofMsgs: [
+      { sender: 'Даша', text: 'Ехала в москву ... На 2 дня', time: '00:56' },
+      { sender: 'Даша', text: 'Думала посуду прикупить, но в музее были против', time: '20:44' }
+    ],
+    note: 'Даша уехала на 2 дня в Москву, пока Саша Быков дома мужественно собирал детский пазл!'
+  },
+  {
+    id: 2, round: 1, type: 'friend',
+    prompt: 'Кто выдал это строгое предупреждение перед сбором гостей?',
+    quote: '«Друзья, сегодня пожалуйста оденьте трусы. Будет моя мама»',
+    quoteMeta: '19 июня 2026 • 14:54',
+    answer: 'anya',
+    proofDate: '19 июня 2026',
+    proofMsgs: [
+      { sender: 'Аня', text: 'Друзья сегодня пожалуйста оденьте трусы', time: '14:54' },
+      { sender: 'Аня', text: 'Будет моя мама', time: '14:55' },
+      { sender: 'Саша Быков', text: 'Пацаны идём в стрингах', time: '14:55' },
+      { sender: 'Саша Рубанов', text: 'Друзья, не вижу смысла следовать этим нелепым правилам!', time: '14:56', me: true },
+      { sender: 'Наташа', text: 'Я так понимаю к девочкам это не относится 😁', time: '15:41' }
+    ],
+    note: 'Аня звала всех на свой день рождения — но после прошлых посиделок решила ввести дресс-код!'
+  },
+  {
+    id: 3, round: 1, type: 'friend',
+    prompt: 'Кто зашёл в чат спустя полдня и выдал этот крик души?',
+    quote: '«Что происходит? Кто такой Шабека? Почему Дима в школе? Что забыла Наташа и почему она ничего не отправляет? И кто сейчас гуляет на свадьбе?»',
+    quoteMeta: '28 апреля 2026 • 13:11',
+    answer: 'andrey',
+    proofDate: '28 апреля 2026',
+    proofMsgs: [
+      { sender: 'Саша Рубанов', text: 'А Дима еще в шоле? Опять?', time: '11:41', me: true },
+      { sender: 'Наташа', text: 'Минуту, сейчас отправлю, забыла', time: '11:41' },
+      { sender: 'Даша', text: 'Просто годовщина, свадьбу мы отгуляли', time: '11:43' },
+      { sender: 'Андрей', text: 'Что происходит? Кто такой Шабека? Почему Дима в школе? Что забыла Наташа и почему она ничего не отправляет? И кто сейчас гуляет на свадьбе?', time: '13:11' }
+    ],
+    note: 'Классика: стоит отойти от телефона на час, и в чате уже 4 параллельных сюжета.'
+  },
+  {
+    id: 4, round: 1, type: 'friend',
+    prompt: 'Кто наотрез отказался доплачивать за номер с видом на море в Турции этой фразой?',
+    quote: '«Я и в стену могу посмотреть. Красивая стена»',
+    quoteMeta: '15 июля 2026 • 13:39',
+    answer: 'rubanov',
+    proofDate: '15 июля 2026',
+    proofMsgs: [
+      { sender: 'Даша', text: 'Ладно тебе скостили 56 евро. Быстрее, Саша, горячие пирожки', time: '13:30' },
+      { sender: 'Саша Рубанов', text: 'Я и в стену могу посмотреть', time: '13:39', me: true },
+      { sender: 'Саша Рубанов', text: 'Красивая стена', time: '13:39', me: true }
+    ],
+    note: 'За 5 минут до этого он писал: «А я потом буду смеяться глядя на море» — ровно пока не узнал сумму доплаты!'
+  },
+  {
+    id: 5, round: 1, type: 'friend',
+    prompt: 'Кто поддержал друзей в битве с бутылкой Jägermeister таким боевым кличем?',
+    quote: '«Сидя в своей заячьей норе я буду болеть за вашу победу над этим немцем. NO POSORAN.»',
+    quoteMeta: '31 октября 2026 • 19:19',
+    answer: 'denis',
+    proofDate: '31 октября 2026',
+    proofMsgs: [
+      { sender: 'Саша Рубанов', text: 'Ну что, найдется кто-то смелый, кто поможет мне справиться с этим нектаром?! Где-то в 20:30 я думаю начать неравный бой!', time: '18:55', me: true },
+      { sender: 'Денис', text: 'Сидя в своей заячьей норе я буду болеть за вашу победу над этим немцем. NO POSORAN.', time: '19:19' }
+    ],
+    note: 'Денис умеет поддержать морально на расстоянии — и так, что фраза сразу уходит в цитатник!'
+  },
+  {
+    id: 6, round: 1, type: 'friend',
+    prompt: 'Кто так подколол Сашу Быкова за его феноменальную осведомлённость о перемещениях Андрея?',
+    quote: '«Не удивлюсь, если ты сейчас выложишь маршрут Андрея из аэропорта домой. Вставил ему куда-нибудь маячок накануне)»',
+    quoteMeta: '15 августа 2026 • 21:49',
+    answer: 'natasha',
+    proofDate: '15 августа 2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Ты с аэропорта Минска до дома дольше добирался, чем в Стамбул', time: '21:47' },
+      { sender: 'Наташа', text: 'Не удивлюсь, если ты сейчас выложишь маршрут Андрея из аэропорта домой. Вставил ему куда-нибудь маячок накануне)', time: '21:49' }
+    ],
+    note: 'А до этого Андрей сам называл Быкова «сыщиком» — потому что он знает даже расписание всех рейсов и у кого поля с голубикой.'
+  },
+  {
+    id: 7, round: 1, type: 'friend',
+    prompt: 'Кто с таким «невероятным гостеприимством» попрощался с друзьями после посиделок?',
+    quote: '«Приходите чаще. Но когда нас не будет дома»',
+    quoteMeta: '6 августа 2026 • 22:51',
+    answer: 'bykov',
+    proofDate: '6 августа 2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Приходите чаще. Но когда нас не будет дома', time: '22:51' },
+      { sender: 'Саша Быков', text: 'Вы такие классные', time: '22:51' }
+    ],
+    note: 'Лучший комплимент от Саши Быкова — и, кстати, друзья регулярно пытаются воспользоваться этим предложением, когда Даша в ночь!'
+  },
+
+  // ---------- ROUND 2: ЧАТ В ЦИФРАХ (7) ----------
+  {
+    id: 8, round: 2, type: 'friend',
+    prompt: 'У кого за все 5.5 лет 100% монополия на TikTok (24 ссылки из 24!) и абсолютное 1-е место по числу сообщений (994)?',
+    answer: 'bykov',
+    proofDate: 'Статистика 2021–2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: '994 сообщения • 55 ссылок (из них 24 — TikTok, у остальных — 0!)', time: '🏆 #1' }
+    ],
+    note: 'Если в чат прилетел TikTok — можно даже не смотреть на имя отправителя, это 100% Саша Быков.'
+  },
+  {
+    id: 9, round: 2, type: 'friend',
+    prompt: 'Кто написал САМОЕ ПЕРВОЕ сообщение в истории чата 7 июля 2021 года и 82 раза первым открывал переписку дня?',
+    quote: '«Всем привет. Наша команда на отдых увеличилась»',
+    quoteMeta: '7 июля 2021 • 10:16 — самое начало истории!',
+    answer: 'anya',
+    proofDate: '7 июля 2021',
+    proofMsgs: [
+      { sender: 'Аня', text: 'Всем привет', time: '10:16' },
+      { sender: 'Аня', text: 'Наша команда на отдых увеличилась', time: '10:17' },
+      { sender: 'Саша Быков', text: 'Ничесе кемпинг', time: '10:17' },
+      { sender: 'Аня', text: 'Считаем так с человека по 25р... Шашлык маринуем на кефире', time: '10:25' }
+    ],
+    note: 'А ещё Аня — главный жаворонок (68 сообщений с 6 до 9 утра) и почти не пишет ночью (всего 3 ночных сообщения за 5.5 лет!).'
+  },
+  {
+    id: 10, round: 2, type: 'friend',
+    prompt: 'Кто главный «полуночник» компании — отправил больше всех сообщений с 00:00 до 05:59 (целых 45!)?',
+    answer: 'andrey',
+    proofDate: 'Ночная статистика 00:00–05:59',
+    proofMsgs: [
+      { sender: 'Андрей', text: '45 ночных сообщений! (У Саши Быкова — 37, у Дениса — 20, у Наташи — 12, у Даши — 10)', time: '🌙 #1' },
+      { sender: 'Андрей', text: 'Какие же счастливые люди!', time: '00:00' }
+    ],
+    note: 'И при этом Андрей — один из двух человек в чате, кто за 5.5 лет не прислал НИ ОДНОЙ ссылки!'
+  },
+  {
+    id: 11, round: 2, type: 'friend',
+    prompt: 'Кто самый эмоциональный участник «Великолепной Семёрки» — поставил восклицательный знак «!» в 64 сообщениях (почти вдвое чаще ближайшего соперника)?',
+    answer: 'rubanov',
+    proofDate: 'Статистика пунктуации 2021–2026',
+    proofMsgs: [
+      { sender: 'Саша Рубанов', text: '64 сообщения с «!» (у Андрея — 38, у Быкова — 9, у остальных — по 1–3!)', time: '⚡ #1', me: true },
+      { sender: 'Саша Рубанов', text: 'На горке! Кактейли во мне!', time: '16:36', me: true }
+    ],
+    note: 'А ещё у Саши Рубанова самый высокий процент вопросов в чате — 21% его сообщений содержат «?»!'
+  },
+  {
+    id: 12, round: 2, type: 'friend',
+    prompt: 'Кому принадлежит корона YouTube в чате — 7 из 9 всех ссылок на YouTube за 5.5 лет?',
+    answer: 'natasha',
+    proofDate: 'Статистика ссылок 2021–2026',
+    proofMsgs: [
+      { sender: 'Наташа', text: '7 из 9 YouTube-ссылок (78% всего YouTube-трафика группы!)', time: '🎬 #1' },
+      { sender: 'Саша Быков', text: 'Чё за хрень', time: '14:28' },
+      { sender: 'Наташа', text: 'Это юмор называется', time: '14:29' }
+    ],
+    note: 'Идеальное разделение труда: Саша Быков — TikTok, Даша — Instagram, Наташа — YouTube!'
+  },
+  {
+    id: 13, round: 2, type: 'friend',
+    prompt: 'Кто главный амбассадор Instagram в чате (11 ссылок — #1) и одновременно самый лаконичный автор (21% сообщений состоят всего из одного слова)?',
+    answer: 'dasha',
+    proofDate: 'Статистика стиля 2021–2026',
+    proofMsgs: [
+      { sender: 'Даша', text: '11 Instagram Reels (#1 в чате) и 60 односложных сообщений («Ок», «Мг», «Нет», «Спасибо»)', time: '✨ #1' }
+    ],
+    note: 'Краткость — сестра таланта (и главное — вовремя скинуть нужный рилс!).'
+  },
+  {
+    id: 14, round: 2, type: 'friend',
+    prompt: 'Кто пишет реже всех (159 сообщений за 5.5 лет), но зато выдаёт САМЫЕ длинные сообщения в среднем (44.6 символа) и всего 6% ответов из одного слова?',
+    answer: 'denis',
+    proofDate: 'Статистика 2021–2026',
+    proofMsgs: [
+      { sender: 'Денис', text: '159 сообщений • средняя длина 44.6 символа (у большинства — 24–27) • 0 ссылок за 5.5 лет!', time: '🌵 #1' }
+    ],
+    note: 'Редко заходит в чат, но если уж зашёл — выдаёт целое произведение с иронией и цитатой из кино!'
+  },
+
+  // ---------- ROUND 3: ЛЕГЕНДАРНЫЕ ИСТОРИИ (7) ----------
+  {
+    id: 15, round: 3, type: 'friend',
+    prompt: 'Кто после легендарной «турецкой ночи» объяснял, что «с турком просто танцевал, а дверной проём был сломан раньше», и спрашивал фотки, где они с кумом «с лифта в бассейн прыгали»?',
+    answer: 'andrey',
+    proofDate: '28–29 августа 2026',
+    proofMsgs: [
+      { sender: 'Андрей', text: 'Да мы с турком просто танцевали, а тот дверной проем он был раньше сломан. А Кум перепутал украинца со мной, думал это я с ним рядом стоял, пока я с турком танцеми занимался.', time: '15:28' },
+      { sender: 'Андрей', text: 'А ещё говорят что я с Кумом с лифта в бассейн прыгал... В эту турецкую ночь много кто чего видел, но мы с Кумом ничего такого не видели', time: '15:39' }
+    ],
+    note: 'А на следующий день Андрей ещё и уточнил: «А есть фотки где мы с Кумом с лифтов прыгаем в бассейн?» 😂'
+  },
+  {
+    id: 16, round: 3, type: 'friend',
+    prompt: 'Кто летом 2024 года написал с озера: «Мы уже сплавали на другой берег» — а на просьбу Ани «Ты нам детей фоткай» невозмутимо ответил: «Они на том берегу остались»?',
+    answer: 'bykov',
+    proofDate: '12 июля 2024',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Мы уже сплавали на другой берег', time: '16:35' },
+      { sender: 'Аня', text: 'Ты нам детей фоткай', time: '16:35' },
+      { sender: 'Саша Быков', text: 'Они на том берегу остались', time: '16:35' }
+    ],
+    note: 'Настоящий папа-комик! (Спустя 18 минут у него ещё и матрас сдулся, а через полчаса сел аккумулятор в машине — идеальный кемпинг!)'
+  },
+  {
+    id: 17, round: 3, type: 'friend',
+    prompt: 'Кого всей компанией уговаривали лететь в Турцию, обещая «рыбку Дори и погружение в клетке к акулам», а он выдал железный список причин, закончив его: «Третье: не придумал. И на компот: мне лень»?',
+    answer: 'denis',
+    proofDate: '8 июля 2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Поплаваешь с морскими скатами. Увидишь рыбку Дори. Можешь в клетке погрузиться к акулам', time: '22:22' },
+      { sender: 'Денис', text: 'Скаты опасно, рыбку на фиг, а от акулы я обасрусь, так что я как небудь дома.', time: '22:23' },
+      { sender: 'Денис', text: 'Первое: отпуск уже отгулен и денег нет. Второе: желудок. Третье: не придумал. И на компот: мне лень.', time: '22:47' }
+    ],
+    note: 'Самый честный отказ в истории дружеских чатов — особенно «на компот: мне лень»!'
+  },
+  {
+    id: 18, round: 3, type: 'friend',
+    prompt: 'Кто перед поездкой на озеро в июле 2024 предложил гениальное инженерное решение — «вместо стульев взять два блока и доску», и гордо пообещал: «За эту разработку ещё спасибо скажете»?',
+    answer: 'anya',
+    proofDate: '8 июля 2024',
+    proofMsgs: [
+      { sender: 'Аня', text: 'Место стульев можно взять два блока и доска', time: '11:48' },
+      { sender: 'Андрей', text: 'Интересный способ избавиться от мусора на участке', time: '11:57' },
+      { sender: 'Аня', text: 'Эээ все вернём назад. А вообще мне за эту разработку ещё спасибо скажите 😂', time: '12:06' }
+    ],
+    note: 'Инженерная смекалка высшего уровня — и Андрей сразу раскусил хитрый план с участком!'
+  },
+  {
+    id: 19, round: 3, type: 'friend',
+    prompt: 'Кто прямо перед оплатой путёвки в Турцию объявил в чате: «Мы решили с Дашей в казино, все на красное ставим... Нам пока везёт, нужно отбить отпуск»?',
+    answer: 'natasha',
+    proofDate: '15 июля 2026',
+    proofMsgs: [
+      { sender: 'Наташа', text: 'Ребята, мы решили с Дашей в казино, чтобы там можно было шикануть, а не сидеть в отеле. Все на красное ставим', time: '17:52' },
+      { sender: 'Даша', text: 'В казино очередь на столики, ждем. Мы скромничаем, не привлекаем внимание', time: '20:07' },
+      { sender: 'Наташа', text: 'Нам пока везет, поэтому играем, нужно отбить отпуск', time: '20:11' }
+    ],
+    note: 'Девочки поехали на Немигу оплачивать тур, оставили мужей дома и устроили финансовый триллер в чате!'
+  },
+  {
+    id: 20, round: 3, type: 'friend',
+    prompt: 'Кто разослал всем официальное приглашение «Миссия: День Рождения», раздав титулы «Министр Счастья», «Дерзкая Искра» и «Главный Эксперт по Форточкам»?',
+    answer: 'rubanov',
+    proofDate: '12 апреля 2026',
+    proofMsgs: [
+      { sender: 'Саша Рубанов', text: '🎂 Великолепная Семёрка: Миссия «День Рождения»... @Александр Быков — Главный Эксперт по Форточкам. Самый старый, самый верный и самый... душный.', time: '13:00', me: true },
+      { sender: 'Саша Быков', text: 'Я не приду. Закройте форточки', time: '13:05' },
+      { sender: 'Саша Рубанов', text: 'Хватит душнить вхолостую, приходи делать это профессионально, за столом. Ждём!', time: '13:18', me: true }
+    ],
+    note: 'Так в чате родились официальные супергеройские прозвища всей команды!'
+  },
+  {
+    id: 21, round: 3, type: 'friend',
+    prompt: 'Кто в разгар шуточного спора про «богатеев» козырнул фразой: «У меня и мясо в морозилке есть, и что? Понтоваться, так по полной!»?',
+    answer: 'dasha',
+    proofDate: '15 июля 2026',
+    proofMsgs: [
+      { sender: 'Саша Рубанов', text: 'Да понятно что у тебя есть деньги, нафиг понтоваться очередной раз?', time: '13:46', me: true },
+      { sender: 'Даша', text: 'У меня и мясо в морозилке есть, и что', time: '13:50' },
+      { sender: 'Даша', text: 'Понтоваться, так по полной', time: '13:51' }
+    ],
+    note: 'А вечером того же дня Саша Быков тоже подхватил мем: «Мне то что, у меня есть целый морозильник мяса»!'
+  },
+
+  // ---------- ROUND 4: ПРОДОЛЖИ ФРАЗУ ИЗ ЧАТА (7) ----------
+  {
+    id: 22, round: 4, type: 'choice',
+    prompt: '20 августа 2026, 08:40 утра в Турции. Аня напоминает всем про безопасность в отеле:',
+    quote: '«Не забываем прятать деньги. В чемодан под замок. Ну или <span class="q-blank">...</span>»',
+    quoteMeta: 'Анна Королецкая • 20 августа 2026',
+    options: [
+      'в носки под матрас',
+      'мужикам в трусы',
+      'Быкову в рюкзак — всё равно он всё знает',
+      'в банку из-под турецкого кофе'
+    ],
+    correctIndex: 1,
+    proofDate: '20 августа 2026',
+    proofMsgs: [
+      { sender: 'Аня', text: 'Не забываем прятать деньги. В чемодан под замок. Ну или мужикам в трусы', time: '08:40' },
+      { sender: 'Андрей', text: 'А я думаю откуда у меня деньги в трусах\nНе помню где я был ночью', time: '08:47' }
+    ],
+    note: 'Реакция Андрея через 7 минут сделала это утро легендарным!'
+  },
+  {
+    id: 23, round: 4, type: 'choice',
+    prompt: 'Июль 2024. Наташа предлагает девочкам взять на озеро платья или сарафаны для красивой фотосессии. Даша тут же уточняет:',
+    quote: '«А <span class="q-blank">...</span> можно?»',
+    quoteMeta: 'Дарья Быкова • 9 июля 2024',
+    options: [
+      'свадебное платье и фату',
+      'кигуруми единорога',
+      'кожаный костюм с плёткой',
+      'халат и бигуди'
+    ],
+    correctIndex: 2,
+    proofDate: '9 июля 2024',
+    proofMsgs: [
+      { sender: 'Наташа', text: 'Если есть желание девочки могут взять с собой платье или сарафан, может удастся пофоткаться', time: '22:19' },
+      { sender: 'Даша', text: 'А кожанный костюм с плеткой можно?', time: '22:20' },
+      { sender: 'Наташа', text: 'У тебя будет отдельная фотосессия', time: '22:24' }
+    ],
+    note: 'Не зря Даша носит официальное звание «Дерзкая Искра»!'
+  },
+  {
+    id: 24, round: 4, type: 'choice',
+    prompt: '1 июля 2026, 00:11 ночи. Денис объясняет Даше, почему не приглашает компанию к себе домой:',
+    quote: '«У вас допуска нет, мы гостей вообще не любим). Я так-то собираюсь <span class="q-blank">...</span> и спать»',
+    quoteMeta: 'Денис Черепок • 1 июля 2026',
+    options: [
+      'попить молочка',
+      'досмотреть сериал',
+      'заварить ромашковый чай',
+      'погладить кота'
+    ],
+    correctIndex: 0,
+    proofDate: '1 июля 2026',
+    proofMsgs: [
+      { sender: 'Даша', text: 'Мы будем себя тихо вести и ни чего, ни чего не трогать', time: '00:10' },
+      { sender: 'Денис', text: 'Я так то собираюсь попить молочка и спать.', time: '00:11' },
+      { sender: 'Саша Рубанов', text: 'В шахте?', time: '00:16', me: true }
+    ],
+    note: 'Суровый Пахан с допуском, но на ночь — строго молочко!'
+  },
+  {
+    id: 25, round: 4, type: 'choice',
+    prompt: '21 августа 2026 в Турции. Саша Быков хвастается добытыми тапками в отеле:',
+    quote: '«А у нас есть тапки. Я дрался с <span class="q-blank">...</span> за них»',
+    quoteMeta: 'Александр Быков • 21 августа 2026',
+    options: [
+      'уборщицей и охранником на входе',
+      'аниматором у бассейна',
+      'туристом из соседнего номера',
+      'ресепшионистом. И потом с директором отеля'
+    ],
+    correctIndex: 3,
+    proofDate: '21 августа 2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'А у нас есть тапки', time: '14:17' },
+      { sender: 'Саша Быков', text: 'Я дрался с решепсионистом. И потом с директором отеля за них', time: '14:17' }
+    ],
+    note: 'Вот что значит настоящий хозяин: за тапки и чайник готов дойти до руководства отеля!'
+  },
+  {
+    id: 26, round: 4, type: 'choice',
+    prompt: '5 декабря 2026. Андрей скидывает фото своего питомца и делится жизненным наблюдением:',
+    quote: '«Нашей кошке когда скучно, то она <span class="q-blank">...</span>»',
+    quoteMeta: 'Андрей Королецкий • 5 декабря 2026',
+    options: [
+      'смотрит ковёр',
+      'прячет мои носки под диван',
+      'сидит в пустой коробке от мультиварки',
+      'требует колбасу ровно в 5 утра'
+    ],
+    correctIndex: 0,
+    proofDate: '5 декабря 2026',
+    proofMsgs: [
+      { sender: 'Андрей', text: '[Фото кошки, сосредоточенно глядящей в ковёр на балконе]', time: '11:22' },
+      { sender: 'Андрей', text: 'Нашей кошке когда скучно, то она смотрит ковёр', time: '11:23' }
+    ],
+    note: 'Старый добрый советский телевизор — ковёр — актуален до сих пор!'
+  },
+  {
+    id: 27, round: 4, type: 'choice',
+    prompt: '10 октября 2026. Денис обещает шоколадку тому, кто угадает имя певицы. Наташа мгновенно отвечает «Саша Грей». Андрей шутит, что Наташа разбирается в музыке, а она добивает:',
+    quote: '«Да у меня <span class="q-blank">...</span>)»',
+    quoteMeta: 'Наташа (Любимая Кусака) • 10 октября 2026',
+    options: [
+      'билет на её концерт в Минске',
+      'её песни на звонке стоят',
+      'все её пластинки',
+      'даже автограф на виниле'
+    ],
+    correctIndex: 2,
+    proofDate: '10 октября 2026',
+    proofMsgs: [
+      { sender: 'Денис', text: 'Кто назавет имя певицы тому шоколад.', time: '17:08' },
+      { sender: 'Наташа', text: 'Саша Грей.', time: '17:09' },
+      { sender: 'Андрей', text: 'Ну что поделать, если Наташа в музыке разбирается)', time: '17:10' },
+      { sender: 'Наташа', text: 'Да у меня все ее пластинки)', time: '17:10' }
+    ],
+    note: 'Вместо шоколадки Наташа потом попросила «маленький арбузик» — победитель имеет право!'
+  },
+  {
+    id: 28, round: 4, type: 'choice',
+    prompt: '10 октября 2026. Вся компания собирается к Быковым домой, и тут сам Саша Быков спрашивает: «Так а что брать? Или не приходить лучше?». Саша Рубанов в шоке:',
+    quote: '«Что происходит?! Куда ты собрался приходить? <span class="q-blank">...</span>»',
+    quoteMeta: 'Александр Рубанов • 10 октября 2026',
+    options: [
+      'В свой же подъезд?',
+      'В свою же кухню?',
+      'К своему же холодильнику?',
+      'В гости к собственному коту?'
+    ],
+    correctIndex: 1,
+    proofDate: '10 октября 2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Так а что брать? Или не приходить лучше?', time: '20:19' },
+      { sender: 'Денис', text: 'Бери настрой и иди', time: '20:20' },
+      { sender: 'Саша Рубанов', text: 'Что происходит?! Куда ты собрался приходить? В свою же кухню?', time: '20:26', me: true }
+    ],
+    note: 'Пока Быков ждал 15 минут окончания стирки, компания уже полностью перехватила управление его квартирой!'
+  },
+
+  // ---------- ROUND 5: БЫЛО ИЛИ ВЫДУМКА? (7: 4 правды, 3 выдумки) ----------
+  {
+    id: 29, round: 5, type: 'tf',
+    prompt: 'Денис написал в чате полноценный синопсис фильма «Доярка» со сценаристом Денисио дель Торо, режиссёром Андрео де Ниро и спецэффектами от Иишки.',
+    answer: true,
+    proofDate: '12 октября 2026',
+    proofMsgs: [
+      { sender: 'Денис', text: 'Фильм: Доярка. Популярная в прошлом актриса решила переехать в деревню и там встретила передовика производства и отличного парня. Сценарий: денисио дель торо. Режиссёр: Андрео де ниро. Спецэфекты: Иишка.', time: '07:51' }
+    ],
+    note: 'ЧИСТАЯ ПРАВДА! Оскар за лучший сценарий 2026 года однозначно уходит Денисио дель Торо.'
+  },
+  {
+    id: 30, round: 5, type: 'tf',
+    prompt: 'В Турции Саша Быков перепутал отели и час просидел на чужом лежаке, пока друзья не нашли его по геолокации.',
+    answer: false,
+    proofDate: 'Август 2026 — Проверка фактов',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Ой да скажи ей что пойдешь ловить жемчуг. К утру принесешь маленький стаканчик жемчужин', time: '00:06' }
+    ],
+    note: 'ВЫДУМКА! Саша Быков — главный сыщик, он отели не путает. Зато в Турции он дрался за тапки и советовал Рубанову отпроситься ночью «ловить жемчуг»!'
+  },
+  {
+    id: 31, round: 5, type: 'tf',
+    prompt: 'Однажды в чате стихийно родилась рифмованная цепочка из 9 слов подряд: началась с «Геолокация» от Саши Быкова и через «Самореализация» и «Активация» дошла до «Вибрация» от Даши.',
+    answer: true,
+    proofDate: '9 июля 2024',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Геолокация', time: '20:43' },
+      { sender: 'Наташа', text: 'Самореализация ... анимация ... Пальпация', time: '20:46' },
+      { sender: 'Андрей', text: 'Активация ... Мастурбация', time: '21:23' },
+      { sender: 'Саша Рубанов', text: 'Пенитрация', time: '21:42', me: true },
+      { sender: 'Даша', text: 'Вибрация', time: '21:56' }
+    ],
+    note: 'АБСОЛЮТНАЯ ПРАВДА! Целый час вся компания сочиняла рифмы, пока Саша Быков просто ждал геолокацию на озеро!'
+  },
+  {
+    id: 32, round: 5, type: 'tf',
+    prompt: 'Андрей Королецкий однажды выиграл в чате спор на ящик мороженого «Мараш», угадав точный счёт хоккейного матча.',
+    answer: false,
+    proofDate: '2026 — Проверка фактов',
+    proofMsgs: [
+      { sender: 'Андрей', text: 'А это знаменитое мороженое... Что бы его есть нужна вилка и нож. Очень тягучее', time: '19:58' },
+      { sender: 'Саша Быков', text: '20 секунд и 1-0! Уже 2-0! 4-1! 5-1! Победа!', time: '19:34' }
+    ],
+    note: 'ВЫДУМКА! Про тягучее мороженое «Мараш» вилкой и ножом Андрей действительно рассказывал, а вот хоккейный комментатор в чате — Саша Быков!'
+  },
+  {
+    id: 33, round: 5, type: 'tf',
+    prompt: 'Саша Быков торжественно написал приглашение на свой день рождения со словами «Я не перекладываю свои мысли на возможности чата gpt. Поэтому напишу как умею» — а Саша Рубанов тут же в ответ переписал его текст с идеальной пунктуацией.',
+    answer: true,
+    proofDate: '2 ноября 2026',
+    proofMsgs: [
+      { sender: 'Саша Быков', text: 'Друзья. Я не перекладываю свои мысли на возможности чата gpt. Поэтому напишу как умею. В пятницу 06.11 время 20.00 приглашаю вас ко мне...', time: '21:27' },
+      { sender: 'Саша Рубанов', text: 'Все нормально, я тут, я помогу!\nДрузья! Я решил обойтись без помощи ChatGPT, поэтому напишу как умею. В пятницу, 6 ноября, в 20:00...', time: '21:29', me: true },
+      { sender: 'Саша Быков', text: 'Куда без тебя', time: '21:30' }
+    ],
+    note: 'ПРАВДА! А на следующий день Рубанов ещё и напомнил: «Я помог тебе написать грамотно!»'
+  },
+  {
+    id: 34, round: 5, type: 'tf',
+    prompt: 'Денис Черепок однажды прислал в чат список из 12 салатов на Новый год и потребовал от всех проголосовать до 18:00.',
+    answer: false,
+    proofDate: 'Проверка фактов 2021–2026',
+    proofMsgs: [
+      { sender: 'Денис', text: 'Я кактус.', time: '18:43' },
+      { sender: 'Аня', text: 'Меню написала. Список готов. На закупку завтра. Давайте пока с каждой семьи по 70 рублей', time: '13:14' }
+    ],
+    note: 'ВЫДУМКА! Главный организатор меню, шашлыков, списков и сборов в компании — Аня, а Денис предпочитает лаконичное «Я кактус»!'
+  },
+  {
+    id: 35, round: 5, type: 'tf',
+    prompt: 'За лето 2026 года в чате дважды устраивали настоящую «научную экспертизу» по определению пола пауков по фото — с подробным разбором формы брюшка и «боксёрских перчаток» на педипальпах.',
+    answer: true,
+    proofDate: '8–9 июня и 4 июля 2026',
+    proofMsgs: [
+      { sender: 'Саша Рубанов', text: 'На фото — взрослый паук-кругопряд, и с огромной долей вероятности это девочка... Педипальпы у самцов похожи на «боксерские перчатки»...', time: '23:31', me: true },
+      { sender: 'Андрей', text: 'Это самка (девочка). Большое округлое брюшко... Форма педипальп: у самцов выраженные круглые утолщения...', time: '15:23' },
+      { sender: 'Саша Быков', text: 'Дружище, всегда знал что твои знания огромны. Все теперь пользуются ИИ. Ценю твои познания', time: '15:25' }
+    ],
+    note: '100% ПРАВДА! И отдельный бонус — на фото слепня в июне Саша Рубанов тоже с научной точностью определил пол по «разделяющей линии между зелёными глазами»!'
+  }
+];
+
+// ===================== AUDIO SYNTH (WEB AUDIO API) =====================
+let soundOn = true;
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, dur, type = 'sine', gainVal = 0.14, delay = 0) {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudio();
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(gainVal, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur);
+  } catch (_) {}
+}
+function sfxCorrect() {
+  playTone(523.25, 0.14, 'triangle', 0.15, 0);
+  playTone(659.25, 0.14, 'triangle', 0.15, 0.09);
+  playTone(783.99, 0.25, 'triangle', 0.16, 0.18);
+  playTone(1046.5, 0.35, 'sine', 0.12, 0.27);
+}
+function sfxWrong() {
+  playTone(310, 0.2, 'sawtooth', 0.08, 0);
+  playTone(240, 0.32, 'sawtooth', 0.08, 0.16);
+}
+function sfxReveal() {
+  playTone(440, 0.12, 'triangle', 0.12, 0);
+  playTone(587.3, 0.22, 'triangle', 0.14, 0.1);
+}
+function sfxTick() {
+  playTone(880, 0.05, 'sine', 0.06, 0);
+}
+function sfxFanfare() {
+  [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+    playTone(f, i === 5 ? 0.55 : 0.14, 'triangle', 0.15, i * 0.11);
+  });
+}
+
+// ===================== CONFETTI =====================
+const canvas = document.getElementById('confetti-canvas');
+const ctx2d = canvas.getContext('2d');
+let confetti = [];
+let animId = null;
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function burstConfetti(count = 75) {
+  const colors = ['#7c5cff', '#ff5c8a', '#2de2e6', '#ffd166', '#2ee59d', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    confetti.push({
+      x: window.innerWidth * (0.25 + Math.random() * 0.5),
+      y: window.innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -Math.random() * 12 - 4,
+      size: 6 + Math.random() * 6,
+      rot: Math.random() * 360,
+      vrot: (Math.random() - 0.5) * 12,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1
+    });
+  }
+  if (!animId) tickConfetti();
+}
+function tickConfetti() {
+  ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+  confetti = confetti.filter(p => p.life > 0.02 && p.y < canvas.height + 30);
+  for (const p of confetti) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.35;
+    p.rot += p.vrot;
+    p.life *= 0.985;
+    ctx2d.save();
+    ctx2d.globalAlpha = p.life;
+    ctx2d.translate(p.x, p.y);
+    ctx2d.rotate(p.rot * Math.PI / 180);
+    ctx2d.fillStyle = p.color;
+    ctx2d.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    ctx2d.restore();
+  }
+  if (confetti.length > 0) animId = requestAnimationFrame(tickConfetti);
+  else animId = null;
+}
+
+// ===================== STATE =====================
+let mode = 'coop'; // 'coop' | 'teams'
+let timerSeconds = 0;
+let selectedRounds = new Set([1, 2, 3, 4, 5]);
+let teams = [
+  { name: 'Быковы', score: 0 },
+  { name: 'Королецкие', score: 0 },
+  { name: 'Рубановы', score: 0 },
+  { name: 'Денис', score: 0 }
+];
+let deck = [];
+let qIdx = 0;
+let score = 0;
+let correctCount = 0;
+let streak = 0;
+let maxStreak = 0;
+let wrongQuestions = [];
+let answered = false;
+let lastShownRound = null;
+let timerInterval = null;
+let timeLeft = 0;
+let awardedThisQ = new Set();
+let prevScreenBeforeRoster = 'screen-start';
+
+// ===================== INIT UI =====================
+function initStart() {
+  const rs = document.getElementById('round-selector');
+  rs.innerHTML = ROUNDS.map(r => {
+    const cnt = QUESTIONS.filter(q => q.round === r.id).length;
+    return `
+      <label class="round-toggle">
+        <input type="checkbox" checked onchange="toggleRound(${r.id}, this.checked)" />
+        <span>${r.icon} <strong>Раунд ${r.id}:</strong> ${r.name}</span>
+        <span class="rcnt">${cnt} вопр.</span>
+      </label>
+    `;
+  }).join('');
+  renderTeams();
+  renderRoster();
+}
+
+function renderTeams() {
+  const box = document.getElementById('team-chips');
+  box.innerHTML = teams.map((t, i) => `
+    <span class="team-tag">
+      ${esc(t.name)}
+      ${teams.length > 2 ? `<button onclick="removeTeam(${i})" title="Удалить">×</button>` : ''}
+    </span>
+  `).join('');
+}
+
+function applyPreset(type) {
+  if (type === 'all7') {
+    teams = FRIENDS.map(f => ({ name: f.name, score: 0 }));
+  } else if (type === 'families') {
+    teams = [
+      { name: 'Быковы', score: 0 },
+      { name: 'Королецкие', score: 0 },
+      { name: 'Рубановы', score: 0 },
+      { name: 'Денис', score: 0 }
+    ];
+  } else if (type === 'gender') {
+    teams = [
+      { name: 'Девочки 💃', score: 0 },
+      { name: 'Парни 🕺', score: 0 }
+    ];
+  }
+  renderTeams();
+}
+
+function addTeam() {
+  const inp = document.getElementById('new-team-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  teams.push({ name: val, score: 0 });
+  inp.value = '';
+  renderTeams();
+}
+
+function removeTeam(i) {
+  teams.splice(i, 1);
+  renderTeams();
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('mode-coop').classList.toggle('active', m === 'coop');
+  document.getElementById('mode-teams').classList.toggle('active', m === 'teams');
+  document.getElementById('teams-box').classList.toggle('visible', m === 'teams');
+}
+
+function setTimer(sec) {
+  timerSeconds = sec;
+  [0, 20, 30].forEach(s => document.getElementById('timer-' + s).classList.toggle('active', s === sec));
+}
+
+function toggleRound(id, checked) {
+  if (checked) selectedRounds.add(id);
+  else selectedRounds.delete(id);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  const b = document.getElementById('btn-sound');
+  b.textContent = soundOn ? '🔊 Звук' : '🔇 Без звука';
+  b.classList.toggle('active', soundOn);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleRoster() {
+  const cur = document.querySelector('.screen.active')?.id || 'screen-start';
+  if (cur === 'screen-roster') {
+    closeRoster();
+  } else {
+    prevScreenBeforeRoster = cur;
+    showScreen('screen-roster');
+  }
+}
+function closeRoster() {
+  showScreen(prevScreenBeforeRoster || 'screen-start');
+}
+
+function goHome() {
+  stopTimer();
+  showScreen('screen-start');
+}
+
+function renderRoster() {
+  document.getElementById('roster-grid').innerHTML = FRIENDS.map(f => `
+    <div class="legend-card">
+      <div class="legend-head">
+        <div class="avatar-circle" style="background:${f.color}">${f.emoji}</div>
+        <div>
+          <div class="legend-name">${f.name}</div>
+          <div class="legend-title">${f.title}</div>
+        </div>
+      </div>
+      <div class="legend-fact">${f.fact}</div>
+      <div class="legend-msgs">💬 ${f.msgs} сообщений</div>
+    </div>
+  `).join('');
+
+  renderBarChart('roster-bars');
+}
+
+function renderBarChart(targetId) {
+  const maxM = Math.max(...FRIENDS.map(f => f.msgs));
+  document.getElementById(targetId).innerHTML = FRIENDS.map(f => `
+    <div class="bar-row">
+      <span>${f.emoji} ${f.name}</span>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width:${(f.msgs / maxM * 100).toFixed(1)}%; background:${f.barColor};"></div>
+      </div>
+      <span style="text-align:right; color:var(--cyan);">${f.msgs}</span>
+    </div>
+  `).join('');
+}
+
+// ===================== GAME ENGINE =====================
+function startQuiz(customDeck = null) {
+  const chosen = customDeck || QUESTIONS.filter(q => selectedRounds.has(q.round));
+  if (!chosen.length) {
+    alert('Выберите хотя бы один раунд!');
+    return;
+  }
+  deck = chosen;
+  qIdx = 0;
+  score = 0;
+  correctCount = 0;
+  streak = 0;
+  maxStreak = 0;
+  wrongQuestions = [];
+  lastShownRound = null;
+  teams.forEach(t => t.score = 0);
+
+  prepareStep();
+}
+
+function restartFull() { startQuiz(); }
+function retryWrong() {
+  if (!wrongQuestions.length) return;
+  startQuiz([...wrongQuestions]);
+}
+
+function prepareStep() {
+  stopTimer();
+  if (qIdx >= deck.length) {
+    showFinal();
+    return;
+  }
+  const q = deck[qIdx];
+  if (q.round !== lastShownRound) {
+    lastShownRound = q.round;
+    const r = ROUNDS.find(x => x.id === q.round);
+    document.getElementById('splash-icon').textContent = r.icon;
+    document.getElementById('splash-num').textContent = `РАУНД ${r.id} ИЗ 5`;
+    document.getElementById('splash-title').textContent = r.name;
+    document.getElementById('splash-desc').textContent = r.desc;
+    showScreen('screen-round');
+  } else {
+    renderQuestion();
+  }
+}
+
+function beginCurrentRound() {
+  sfxReveal();
+  renderQuestion();
+}
+
+function renderLiveBoard() {
+  const lb = document.getElementById('live-board');
+  if (mode !== 'teams') {
+    lb.classList.remove('visible');
+    return;
+  }
+  lb.classList.add('visible');
+  const maxS = Math.max(...teams.map(t => t.score));
+  lb.innerHTML = teams.map(t => `
+    <div class="lb-pill ${maxS > 0 && t.score === maxS ? 'leader' : ''}">
+      <span>${maxS > 0 && t.score === maxS ? '👑 ' : ''}${esc(t.name)}</span>
+      <span class="lb-pts">${t.score}</span>
+    </div>
+  `).join('');
+}
+
+function renderQuestion() {
+  showScreen('screen-quiz');
+  answered = false;
+  awardedThisQ = new Set();
+
+  const q = deck[qIdx];
+  const r = ROUNDS.find(x => x.id === q.round);
+
+  document.getElementById('hud-round').textContent = `${r.icon} Раунд ${r.id} • ${qIdx + 1} / ${deck.length}`;
+  document.getElementById('progress-fill').style.width = `${(qIdx / deck.length) * 100}%`;
+
+  const scoreEl = document.getElementById('hud-score');
+  const streakEl = document.getElementById('hud-streak');
+  if (mode === 'coop') {
+    scoreEl.style.display = 'inline';
+    scoreEl.textContent = `Очки: ${score}`;
+    streakEl.style.display = streak >= 2 ? 'inline' : 'none';
+    streakEl.textContent = `🔥 Серия ×${streak}`;
+  } else {
+    scoreEl.style.display = 'none';
+    streakEl.style.display = 'none';
+  }
+  renderLiveBoard();
+
+  const typeLabels = {
+    1: 'РАУНД 1 • УГАДАЙ АВТОРА ЦИТАТЫ',
+    2: 'РАУНД 2 • СТАТИСТИКА ЗА 5.5 ЛЕТ',
+    3: 'РАУНД 3 • ЛЕГЕНДАРНАЯ ИСТОРИЯ',
+    4: 'РАУНД 4 • ПРОДОЛЖИ РЕАЛЬНУЮ ФРАЗУ',
+    5: 'РАУНД 5 • ПРАВДА ИЛИ ВЫДУМКА?'
+  };
+  document.getElementById('q-type-tag').textContent = typeLabels[q.round];
+  document.getElementById('q-prompt').textContent = q.prompt;
+
+  const qBox = document.getElementById('q-quote-box');
+  if (q.quote) {
+    qBox.style.display = 'block';
+    document.getElementById('q-quote-text').innerHTML = q.quote;
+    document.getElementById('q-quote-meta').textContent = q.quoteMeta || '';
+  } else {
+    qBox.style.display = 'none';
+  }
+
+  // Render answers
+  const ac = document.getElementById('answers-container');
+  if (q.type === 'friend') {
+    ac.innerHTML = `<div class="friends-grid">${FRIENDS.map((f, idx) => `
+      <button class="friend-btn" data-val="${f.id}" onclick="submitAnswer('${f.id}', this)">
+        <span class="key-hint">${idx + 1}</span>
+        <div class="f-av" style="background:${f.color}">${f.emoji}</div>
+        <div>
+          <div class="f-name">${f.name}</div>
+          <div class="f-sub">${f.title.split(' ')[0]} ${f.title.split(' ')[1] || ''}</div>
+        </div>
+      </button>
+    `).join('')}</div>`;
+  } else if (q.type === 'choice') {
+    const letters = ['A', 'B', 'C', 'D'];
+    ac.innerHTML = `<div class="choice-grid">${q.options.map((opt, idx) => `
+      <button class="choice-btn" data-val="${idx}" onclick="submitAnswer(${idx}, this)">
+        <span class="choice-letter">${letters[idx]}</span>
+        <span>${esc(opt)}</span>
+      </button>
+    `).join('')}</div>`;
+  } else if (q.type === 'tf') {
+    ac.innerHTML = `<div class="tf-grid">
+      <button class="tf-btn" data-val="true" onclick="submitAnswer(true, this)">
+        <span class="tf-em">✅</span>
+        <span>БЫЛО В ЧАТЕ!</span>
+      </button>
+      <button class="tf-btn" data-val="false" onclick="submitAnswer(false, this)">
+        <span class="tf-em">❌</span>
+        <span>ВЫДУМКА</span>
+      </button>
+    </div>`;
+  }
+
+  document.getElementById('reveal-only-wrap').style.display = mode === 'teams' ? 'block' : 'none';
+  document.getElementById('reveal-panel').classList.remove('visible');
+  document.getElementById('btn-next').textContent =
+    qIdx === deck.length - 1 ? 'Посмотреть итоги 🏆' : 'Следующий вопрос →';
+
+  startTimer();
+}
+
+function startTimer() {
+  stopTimer();
+  const pill = document.getElementById('hud-timer');
+  if (!timerSeconds) {
+    pill.classList.remove('visible', 'danger');
+    return;
+  }
+  timeLeft = timerSeconds;
+  pill.classList.add('visible');
+  pill.classList.remove('danger');
+  pill.textContent = `⏱ ${timeLeft}`;
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    pill.textContent = `⏱ ${timeLeft}`;
+    if (timeLeft <= 5 && timeLeft > 0) {
+      pill.classList.add('danger');
+      sfxTick();
+    }
+    if (timeLeft <= 0) {
+      stopTimer();
+      if (!answered) revealTimeout();
+    }
+  }, 1000);
+}
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function isCorrect(q, val) {
+  if (q.type === 'choice') return Number(val) === q.correctIndex;
+  return val === q.answer;
+}
+
+function getCorrectLabel(q) {
+  if (q.type === 'friend') {
+    const f = FRIEND_MAP[q.answer];
+    return `${f.emoji} ${f.name} (${f.fullName})`;
+  }
+  if (q.type === 'choice') return q.options[q.correctIndex];
+  return q.answer ? '✅ ПРАВДА — это реально было в чате!' : '❌ ВЫДУМКА — такого не было!';
+}
+
+function submitAnswer(val, btnEl) {
+  if (answered) return;
+  if (mode === 'teams') {
+    // In teams mode clicking any option reveals the answer cleanly too
+    revealAnswer(val, btnEl, true);
+    return;
+  }
+  revealAnswer(val, btnEl, false);
+}
+
+function revealForTeams() {
+  if (answered) return;
+  revealAnswer(null, null, true);
+}
+
+function revealTimeout() {
+  if (answered) return;
+  revealAnswer(null, null, mode === 'teams', true);
+}
+
+function revealAnswer(selectedVal, selectedBtn, isTeamsMode, timedOut = false) {
+  answered = true;
+  stopTimer();
+  const q = deck[qIdx];
+
+  const correctValStr = q.type === 'choice' ? String(q.correctIndex) : String(q.answer);
+  const allBtns = document.querySelectorAll('#answers-container button');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    const bv = b.getAttribute('data-val');
+    if (bv === correctValStr) {
+      b.classList.add('ans-correct');
+    } else if (selectedBtn && b === selectedBtn) {
+      b.classList.add('ans-wrong');
+    } else {
+      b.classList.add('ans-dim');
+    }
+  });
+
+  document.getElementById('reveal-only-wrap').style.display = 'none';
+
+  const verdict = document.getElementById('reveal-verdict');
+  if (isTeamsMode) {
+    verdict.className = 'reveal-verdict neutral';
+    verdict.textContent = timedOut ? '⏰ Время вышло! Ответ:' : '👀 Правильный ответ:';
+    sfxReveal();
+    burstConfetti(45);
+  } else if (timedOut) {
+    verdict.className = 'reveal-verdict bad';
+    verdict.textContent = '⏰ Время вышло!';
+    streak = 0;
+    wrongQuestions.push(q);
+    sfxWrong();
+  } else if (isCorrect(q, selectedVal)) {
+    streak++;
+    if (streak > maxStreak) maxStreak = streak;
+    correctCount++;
+    const bonus = streak >= 3 ? 25 : 0;
+    score += 100 + bonus;
+    verdict.className = 'reveal-verdict ok';
+    verdict.textContent = bonus ? `✅ В точку! +${100 + bonus} (бонус за серию 🔥)` : '✅ В точку! +100';
+    sfxCorrect();
+    burstConfetti(65);
+  } else {
+    streak = 0;
+    wrongQuestions.push(q);
+    verdict.className = 'reveal-verdict bad';
+    verdict.textContent = '❌ Мимо! Не угадали';
+    sfxWrong();
+  }
+
+  document.getElementById('reveal-answer-pill').textContent = getCorrectLabel(q);
+  if (mode === 'coop') {
+    document.getElementById('hud-score').textContent = `Очки: ${score}`;
+    const streakEl = document.getElementById('hud-streak');
+    streakEl.style.display = streak >= 2 ? 'inline' : 'none';
+    streakEl.textContent = `🔥 Серия ×${streak}`;
+  }
+
+  // Render Viber proof card
+  const proofEl = document.getElementById('viber-proof');
+  proofEl.innerHTML = `
+    <div class="viber-proof-header">
+      <span>📱 Пруф из Viber • «Великолепная семерка»</span>
+      <span class="viber-date-pill">${esc(q.proofDate)}</span>
+    </div>
+    <div class="viber-msgs">
+      ${q.proofMsgs.map(m => `
+        <div class="v-bubble ${m.me ? 'me' : ''}">
+          <div class="v-sender">${esc(m.sender)}</div>
+          <div>${esc(m.text).replace(/\n/g, '<br/>')}</div>
+          <div class="v-time">${esc(m.time || '')}</div>
+        </div>
+      `).join('')}
+    </div>
+    ${q.note ? `<div class="proof-note">💡 ${esc(q.note)}</div>` : ''}
+  `;
+
+  // Tournament award bar
+  const awardBar = document.getElementById('award-bar');
+  if (mode === 'teams') {
+    awardBar.classList.add('visible');
+    document.getElementById('award-chips').innerHTML = teams.map((t, idx) => `
+      <button class="award-chip" id="aw-${idx}" onclick="toggleAward(${idx})">+100 • ${esc(t.name)}</button>
+    `).join('');
+  } else {
+    awardBar.classList.remove('visible');
+  }
+
+  const rp = document.getElementById('reveal-panel');
+  rp.classList.add('visible');
+  setTimeout(() => rp.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+}
+
+function toggleAward(idx) {
+  const chip = document.getElementById('aw-' + idx);
+  if (awardedThisQ.has(idx)) {
+    awardedThisQ.delete(idx);
+    teams[idx].score -= 100;
+    chip.classList.remove('checked');
+  } else {
+    awardedThisQ.add(idx);
+    teams[idx].score += 100;
+    chip.classList.add('checked');
+    playTone(660, 0.08, 'triangle', 0.1, 0);
+  }
+  renderLiveBoard();
+}
+
+function nextQuestion() {
+  qIdx++;
+  prepareStep();
+}
+
+// ===================== FINAL SCREEN =====================
+function showFinal() {
+  showScreen('screen-final');
+  document.getElementById('progress-fill').style.width = '100%';
+  sfxFanfare();
+  burstConfetti(140);
+  setTimeout(() => burstConfetti(100), 450);
+
+  const podium = document.getElementById('final-podium');
+  const retryBtn = document.getElementById('btn-retry-wrong');
+
+  if (mode === 'teams') {
+    const sorted = [...teams].sort((a, b) => b.score - a.score);
+    const top = sorted[0];
+    document.getElementById('final-score').textContent = top ? `${top.name}: ${top.score}` : 'Финиш!';
+    document.getElementById('final-rank').textContent = '👑 Абсолютные знатоки «Великолепной Семёрки»';
+    document.getElementById('final-comment').textContent = `Пройдено вопросов: ${deck.length}. Самое время поднять бокал за 5.5 лет легендарных историй!`;
+    podium.style.display = 'flex';
+    const medals = ['🥇', '🥈', '🥉'];
+    podium.innerHTML = sorted.map((t, i) => `
+      <div class="podium-row ${i === 0 ? 'first' : ''}">
+        <span>${medals[i] || `${i + 1}.`} ${esc(t.name)}</span>
+        <span style="color:var(--cyan);">${t.score} очков</span>
+      </div>
+    `).join('');
+    retryBtn.style.display = 'none';
+  } else {
+    podium.style.display = 'none';
+    const pct = Math.round((correctCount / deck.length) * 100);
+    document.getElementById('final-score').textContent = `${correctCount} / ${deck.length} (${pct}%)`;
+    let rank = '🌱 Читатель на полставки';
+    let comment = `Набрано ${score} очков (лучшая серия: ${maxStreak}). Пора перечитать чат перед следующим выездом на озеро!`;
+    if (pct >= 88) {
+      rank = '🕵️ Почётный Сыщик Быков 100 LVL';
+      comment = `Фантастика! ${score} очков (лучшая серия: ${maxStreak}). От вас не скрыть ни поля с голубикой, ни турецкие тайны!`;
+    } else if (pct >= 70) {
+      rank = '🔥 Ветеран Домика Охотника';
+      comment = `Отличный результат — ${score} очков (лучшая серия: ${maxStreak})! Вы помните почти все локальные мемы компании.`;
+    } else if (pct >= 50) {
+      rank = '🍻 Почётный Кум и Знаток Егеря';
+      comment = `Хорошая игра — ${score} очков (лучшая серия: ${maxStreak})! Кое-что подзабылось, как после турецкой ночи 😉`;
+    }
+    document.getElementById('final-rank').textContent = rank;
+    document.getElementById('final-comment').textContent = comment;
+
+    if (wrongQuestions.length > 0) {
+      retryBtn.style.display = 'inline-block';
+      document.getElementById('wrong-count').textContent = wrongQuestions.length;
+    } else {
+      retryBtn.style.display = 'none';
+    }
+  }
+
+  renderBarChart('final-bars');
+}
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Keyboard shortcuts for smooth TV/laptop hosting
+document.addEventListener('keydown', (e) => {
+  const quizActive = document.getElementById('screen-quiz').classList.contains('active');
+  const roundActive = document.getElementById('screen-round').classList.contains('active');
+  if (roundActive && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    beginCurrentRound();
+    return;
+  }
+  if (!quizActive) return;
+  if (answered && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    nextQuestion();
+    return;
+  }
+  if (!answered) {
+    const q = deck[qIdx];
+    if (q.type === 'friend' && e.key >= '1' && e.key <= '7') {
+      const idx = Number(e.key) - 1;
+      const btn = document.querySelectorAll('#answers-container button')[idx];
+      if (btn) btn.click();
+    } else if (q.type === 'choice' && e.key >= '1' && e.key <= '4') {
+      const idx = Number(e.key) - 1;
+      const btn = document.querySelectorAll('#answers-container button')[idx];
+      if (btn) btn.click();
+    }
+  }
+});
+
+initStart();
+</script>
+</body>
+</html>
