@@ -971,13 +971,18 @@
             <div class="stat-lbl">7.07.2021 — 12.12.2026</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">35</div>
-            <div class="stat-lbl">проверенных вопросов</div>
+            <div class="stat-num" id="stat-total-q">425</div>
+            <div class="stat-lbl">уникальных вопросов</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">5</div>
-            <div class="stat-lbl">разных раундов</div>
+            <div class="stat-num" id="stat-fresh-q" style="color:var(--green);">425</div>
+            <div class="stat-lbl">свежих в запасе</div>
           </div>
+        </div>
+
+        <div id="seen-bar" style="display:none; margin: -12px auto 18px; max-width:560px; font-size:13px; color:var(--muted); align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <span>✅ Уже сыграно: <strong id="seen-count" style="color:var(--text);">0</strong> — в новой игре будут только свежие вопросы!</span>
+          <button class="preset-chip" onclick="resetSeenHistory()">🔄 Сбросить историю</button>
         </div>
 
         <div class="setup-grid">
@@ -999,6 +1004,14 @@
                 <input type="text" id="new-team-input" placeholder="Добавить игрока или команду..." maxlength="24" onkeydown="if(event.key==='Enter')addTeam()" />
                 <button class="icon-btn" onclick="addTeam()">+ Добавить</button>
               </div>
+            </div>
+
+            <div class="setup-title" style="margin-top: 14px;">Длина партии (каждый раз новые!)</div>
+            <div class="seg-group">
+              <button class="seg-btn" id="len-15" onclick="setSessionLen(15)">⚡ 15</button>
+              <button class="seg-btn active" id="len-25" onclick="setSessionLen(25)">🎯 25</button>
+              <button class="seg-btn" id="len-35" onclick="setSessionLen(35)">🔥 35</button>
+              <button class="seg-btn" id="len-0" onclick="setSessionLen(0)">♾️ Все</button>
             </div>
 
             <div class="setup-title" style="margin-top: 14px;">Таймер на вопрос</div>
@@ -1117,7 +1130,7 @@
         <div class="podium-list" id="final-podium" style="display:none;"></div>
 
         <div class="cta-row" style="margin-top:20px;">
-          <button class="btn-primary" onclick="restartFull()">🔄 Сыграть ещё раз</button>
+          <button class="btn-primary" onclick="restartFull()">🎲 Новая партия (свежие вопросы!)</button>
           <button class="btn-secondary" id="btn-retry-wrong" style="display:none;" onclick="retryWrong()">🎯 Добить ошибки (<span id="wrong-count">0</span>)</button>
           <button class="btn-secondary" onclick="goHome()">🏠 В меню</button>
         </div>
@@ -1130,6 +1143,7 @@
     </section>
   </div>
 
+<script src="./questions.js"></script>
 <script>
 // ===================== FRIENDS ROSTER =====================
 const FRIENDS = [
@@ -1253,495 +1267,8 @@ const ROUNDS = [
   }
 ];
 
-// ===================== 35 VERIFIED QUESTIONS =====================
-const QUESTIONS = [
-  // ---------- ROUND 1: КТО ЭТО СКАЗАЛ? (7) ----------
-  {
-    id: 1, round: 1, type: 'friend',
-    prompt: 'Кто отправил эту легендарную подпись к фоткам из поездки?',
-    quote: '«Думала посуду прикупить, но в музее были против»',
-    quoteMeta: '28 декабря 2025 • 20:44',
-    answer: 'dasha',
-    proofDate: '28 декабря 2025',
-    proofMsgs: [
-      { sender: 'Даша', text: 'Ехала в москву ... На 2 дня', time: '00:56' },
-      { sender: 'Даша', text: 'Думала посуду прикупить, но в музее были против', time: '20:44' }
-    ],
-    note: 'Даша уехала на 2 дня в Москву, пока Саша Быков дома мужественно собирал детский пазл!'
-  },
-  {
-    id: 2, round: 1, type: 'friend',
-    prompt: 'Кто выдал это строгое предупреждение перед сбором гостей?',
-    quote: '«Друзья, сегодня пожалуйста оденьте трусы. Будет моя мама»',
-    quoteMeta: '19 июня 2026 • 14:54',
-    answer: 'anya',
-    proofDate: '19 июня 2026',
-    proofMsgs: [
-      { sender: 'Аня', text: 'Друзья сегодня пожалуйста оденьте трусы', time: '14:54' },
-      { sender: 'Аня', text: 'Будет моя мама', time: '14:55' },
-      { sender: 'Саша Быков', text: 'Пацаны идём в стрингах', time: '14:55' },
-      { sender: 'Саша Рубанов', text: 'Друзья, не вижу смысла следовать этим нелепым правилам!', time: '14:56', me: true },
-      { sender: 'Наташа', text: 'Я так понимаю к девочкам это не относится 😁', time: '15:41' }
-    ],
-    note: 'Аня звала всех на свой день рождения — но после прошлых посиделок решила ввести дресс-код!'
-  },
-  {
-    id: 3, round: 1, type: 'friend',
-    prompt: 'Кто зашёл в чат спустя полдня и выдал этот крик души?',
-    quote: '«Что происходит? Кто такой Шабека? Почему Дима в школе? Что забыла Наташа и почему она ничего не отправляет? И кто сейчас гуляет на свадьбе?»',
-    quoteMeta: '28 апреля 2026 • 13:11',
-    answer: 'andrey',
-    proofDate: '28 апреля 2026',
-    proofMsgs: [
-      { sender: 'Саша Рубанов', text: 'А Дима еще в шоле? Опять?', time: '11:41', me: true },
-      { sender: 'Наташа', text: 'Минуту, сейчас отправлю, забыла', time: '11:41' },
-      { sender: 'Даша', text: 'Просто годовщина, свадьбу мы отгуляли', time: '11:43' },
-      { sender: 'Андрей', text: 'Что происходит? Кто такой Шабека? Почему Дима в школе? Что забыла Наташа и почему она ничего не отправляет? И кто сейчас гуляет на свадьбе?', time: '13:11' }
-    ],
-    note: 'Классика: стоит отойти от телефона на час, и в чате уже 4 параллельных сюжета.'
-  },
-  {
-    id: 4, round: 1, type: 'friend',
-    prompt: 'Кто наотрез отказался доплачивать за номер с видом на море в Турции этой фразой?',
-    quote: '«Я и в стену могу посмотреть. Красивая стена»',
-    quoteMeta: '15 июля 2026 • 13:39',
-    answer: 'rubanov',
-    proofDate: '15 июля 2026',
-    proofMsgs: [
-      { sender: 'Даша', text: 'Ладно тебе скостили 56 евро. Быстрее, Саша, горячие пирожки', time: '13:30' },
-      { sender: 'Саша Рубанов', text: 'Я и в стену могу посмотреть', time: '13:39', me: true },
-      { sender: 'Саша Рубанов', text: 'Красивая стена', time: '13:39', me: true }
-    ],
-    note: 'За 5 минут до этого он писал: «А я потом буду смеяться глядя на море» — ровно пока не узнал сумму доплаты!'
-  },
-  {
-    id: 5, round: 1, type: 'friend',
-    prompt: 'Кто поддержал друзей в битве с бутылкой Jägermeister таким боевым кличем?',
-    quote: '«Сидя в своей заячьей норе я буду болеть за вашу победу над этим немцем. NO POSORAN.»',
-    quoteMeta: '31 октября 2026 • 19:19',
-    answer: 'denis',
-    proofDate: '31 октября 2026',
-    proofMsgs: [
-      { sender: 'Саша Рубанов', text: 'Ну что, найдется кто-то смелый, кто поможет мне справиться с этим нектаром?! Где-то в 20:30 я думаю начать неравный бой!', time: '18:55', me: true },
-      { sender: 'Денис', text: 'Сидя в своей заячьей норе я буду болеть за вашу победу над этим немцем. NO POSORAN.', time: '19:19' }
-    ],
-    note: 'Денис умеет поддержать морально на расстоянии — и так, что фраза сразу уходит в цитатник!'
-  },
-  {
-    id: 6, round: 1, type: 'friend',
-    prompt: 'Кто так подколол Сашу Быкова за его феноменальную осведомлённость о перемещениях Андрея?',
-    quote: '«Не удивлюсь, если ты сейчас выложишь маршрут Андрея из аэропорта домой. Вставил ему куда-нибудь маячок накануне)»',
-    quoteMeta: '15 августа 2026 • 21:49',
-    answer: 'natasha',
-    proofDate: '15 августа 2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Ты с аэропорта Минска до дома дольше добирался, чем в Стамбул', time: '21:47' },
-      { sender: 'Наташа', text: 'Не удивлюсь, если ты сейчас выложишь маршрут Андрея из аэропорта домой. Вставил ему куда-нибудь маячок накануне)', time: '21:49' }
-    ],
-    note: 'А до этого Андрей сам называл Быкова «сыщиком» — потому что он знает даже расписание всех рейсов и у кого поля с голубикой.'
-  },
-  {
-    id: 7, round: 1, type: 'friend',
-    prompt: 'Кто с таким «невероятным гостеприимством» попрощался с друзьями после посиделок?',
-    quote: '«Приходите чаще. Но когда нас не будет дома»',
-    quoteMeta: '6 августа 2026 • 22:51',
-    answer: 'bykov',
-    proofDate: '6 августа 2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Приходите чаще. Но когда нас не будет дома', time: '22:51' },
-      { sender: 'Саша Быков', text: 'Вы такие классные', time: '22:51' }
-    ],
-    note: 'Лучший комплимент от Саши Быкова — и, кстати, друзья регулярно пытаются воспользоваться этим предложением, когда Даша в ночь!'
-  },
-
-  // ---------- ROUND 2: ЧАТ В ЦИФРАХ (7) ----------
-  {
-    id: 8, round: 2, type: 'friend',
-    prompt: 'У кого за все 5.5 лет 100% монополия на TikTok (24 ссылки из 24!) и абсолютное 1-е место по числу сообщений (994)?',
-    answer: 'bykov',
-    proofDate: 'Статистика 2021–2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: '994 сообщения • 55 ссылок (из них 24 — TikTok, у остальных — 0!)', time: '🏆 #1' }
-    ],
-    note: 'Если в чат прилетел TikTok — можно даже не смотреть на имя отправителя, это 100% Саша Быков.'
-  },
-  {
-    id: 9, round: 2, type: 'friend',
-    prompt: 'Кто написал САМОЕ ПЕРВОЕ сообщение в истории чата 7 июля 2021 года и 82 раза первым открывал переписку дня?',
-    quote: '«Всем привет. Наша команда на отдых увеличилась»',
-    quoteMeta: '7 июля 2021 • 10:16 — самое начало истории!',
-    answer: 'anya',
-    proofDate: '7 июля 2021',
-    proofMsgs: [
-      { sender: 'Аня', text: 'Всем привет', time: '10:16' },
-      { sender: 'Аня', text: 'Наша команда на отдых увеличилась', time: '10:17' },
-      { sender: 'Саша Быков', text: 'Ничесе кемпинг', time: '10:17' },
-      { sender: 'Аня', text: 'Считаем так с человека по 25р... Шашлык маринуем на кефире', time: '10:25' }
-    ],
-    note: 'А ещё Аня — главный жаворонок (68 сообщений с 6 до 9 утра) и почти не пишет ночью (всего 3 ночных сообщения за 5.5 лет!).'
-  },
-  {
-    id: 10, round: 2, type: 'friend',
-    prompt: 'Кто главный «полуночник» компании — отправил больше всех сообщений с 00:00 до 05:59 (целых 45!)?',
-    answer: 'andrey',
-    proofDate: 'Ночная статистика 00:00–05:59',
-    proofMsgs: [
-      { sender: 'Андрей', text: '45 ночных сообщений! (У Саши Быкова — 37, у Дениса — 20, у Наташи — 12, у Даши — 10)', time: '🌙 #1' },
-      { sender: 'Андрей', text: 'Какие же счастливые люди!', time: '00:00' }
-    ],
-    note: 'И при этом Андрей — один из двух человек в чате, кто за 5.5 лет не прислал НИ ОДНОЙ ссылки!'
-  },
-  {
-    id: 11, round: 2, type: 'friend',
-    prompt: 'Кто самый эмоциональный участник «Великолепной Семёрки» — поставил восклицательный знак «!» в 64 сообщениях (почти вдвое чаще ближайшего соперника)?',
-    answer: 'rubanov',
-    proofDate: 'Статистика пунктуации 2021–2026',
-    proofMsgs: [
-      { sender: 'Саша Рубанов', text: '64 сообщения с «!» (у Андрея — 38, у Быкова — 9, у остальных — по 1–3!)', time: '⚡ #1', me: true },
-      { sender: 'Саша Рубанов', text: 'На горке! Кактейли во мне!', time: '16:36', me: true }
-    ],
-    note: 'А ещё у Саши Рубанова самый высокий процент вопросов в чате — 21% его сообщений содержат «?»!'
-  },
-  {
-    id: 12, round: 2, type: 'friend',
-    prompt: 'Кому принадлежит корона YouTube в чате — 7 из 9 всех ссылок на YouTube за 5.5 лет?',
-    answer: 'natasha',
-    proofDate: 'Статистика ссылок 2021–2026',
-    proofMsgs: [
-      { sender: 'Наташа', text: '7 из 9 YouTube-ссылок (78% всего YouTube-трафика группы!)', time: '🎬 #1' },
-      { sender: 'Саша Быков', text: 'Чё за хрень', time: '14:28' },
-      { sender: 'Наташа', text: 'Это юмор называется', time: '14:29' }
-    ],
-    note: 'Идеальное разделение труда: Саша Быков — TikTok, Даша — Instagram, Наташа — YouTube!'
-  },
-  {
-    id: 13, round: 2, type: 'friend',
-    prompt: 'Кто главный амбассадор Instagram в чате (11 ссылок — #1) и одновременно самый лаконичный автор (21% сообщений состоят всего из одного слова)?',
-    answer: 'dasha',
-    proofDate: 'Статистика стиля 2021–2026',
-    proofMsgs: [
-      { sender: 'Даша', text: '11 Instagram Reels (#1 в чате) и 60 односложных сообщений («Ок», «Мг», «Нет», «Спасибо»)', time: '✨ #1' }
-    ],
-    note: 'Краткость — сестра таланта (и главное — вовремя скинуть нужный рилс!).'
-  },
-  {
-    id: 14, round: 2, type: 'friend',
-    prompt: 'Кто пишет реже всех (159 сообщений за 5.5 лет), но зато выдаёт САМЫЕ длинные сообщения в среднем (44.6 символа) и всего 6% ответов из одного слова?',
-    answer: 'denis',
-    proofDate: 'Статистика 2021–2026',
-    proofMsgs: [
-      { sender: 'Денис', text: '159 сообщений • средняя длина 44.6 символа (у большинства — 24–27) • 0 ссылок за 5.5 лет!', time: '🌵 #1' }
-    ],
-    note: 'Редко заходит в чат, но если уж зашёл — выдаёт целое произведение с иронией и цитатой из кино!'
-  },
-
-  // ---------- ROUND 3: ЛЕГЕНДАРНЫЕ ИСТОРИИ (7) ----------
-  {
-    id: 15, round: 3, type: 'friend',
-    prompt: 'Кто после легендарной «турецкой ночи» объяснял, что «с турком просто танцевал, а дверной проём был сломан раньше», и спрашивал фотки, где они с кумом «с лифта в бассейн прыгали»?',
-    answer: 'andrey',
-    proofDate: '28–29 августа 2026',
-    proofMsgs: [
-      { sender: 'Андрей', text: 'Да мы с турком просто танцевали, а тот дверной проем он был раньше сломан. А Кум перепутал украинца со мной, думал это я с ним рядом стоял, пока я с турком танцеми занимался.', time: '15:28' },
-      { sender: 'Андрей', text: 'А ещё говорят что я с Кумом с лифта в бассейн прыгал... В эту турецкую ночь много кто чего видел, но мы с Кумом ничего такого не видели', time: '15:39' }
-    ],
-    note: 'А на следующий день Андрей ещё и уточнил: «А есть фотки где мы с Кумом с лифтов прыгаем в бассейн?» 😂'
-  },
-  {
-    id: 16, round: 3, type: 'friend',
-    prompt: 'Кто летом 2024 года написал с озера: «Мы уже сплавали на другой берег» — а на просьбу Ани «Ты нам детей фоткай» невозмутимо ответил: «Они на том берегу остались»?',
-    answer: 'bykov',
-    proofDate: '12 июля 2024',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Мы уже сплавали на другой берег', time: '16:35' },
-      { sender: 'Аня', text: 'Ты нам детей фоткай', time: '16:35' },
-      { sender: 'Саша Быков', text: 'Они на том берегу остались', time: '16:35' }
-    ],
-    note: 'Настоящий папа-комик! (Спустя 18 минут у него ещё и матрас сдулся, а через полчаса сел аккумулятор в машине — идеальный кемпинг!)'
-  },
-  {
-    id: 17, round: 3, type: 'friend',
-    prompt: 'Кого всей компанией уговаривали лететь в Турцию, обещая «рыбку Дори и погружение в клетке к акулам», а он выдал железный список причин, закончив его: «Третье: не придумал. И на компот: мне лень»?',
-    answer: 'denis',
-    proofDate: '8 июля 2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Поплаваешь с морскими скатами. Увидишь рыбку Дори. Можешь в клетке погрузиться к акулам', time: '22:22' },
-      { sender: 'Денис', text: 'Скаты опасно, рыбку на фиг, а от акулы я обасрусь, так что я как небудь дома.', time: '22:23' },
-      { sender: 'Денис', text: 'Первое: отпуск уже отгулен и денег нет. Второе: желудок. Третье: не придумал. И на компот: мне лень.', time: '22:47' }
-    ],
-    note: 'Самый честный отказ в истории дружеских чатов — особенно «на компот: мне лень»!'
-  },
-  {
-    id: 18, round: 3, type: 'friend',
-    prompt: 'Кто перед поездкой на озеро в июле 2024 предложил гениальное инженерное решение — «вместо стульев взять два блока и доску», и гордо пообещал: «За эту разработку ещё спасибо скажете»?',
-    answer: 'anya',
-    proofDate: '8 июля 2024',
-    proofMsgs: [
-      { sender: 'Аня', text: 'Место стульев можно взять два блока и доска', time: '11:48' },
-      { sender: 'Андрей', text: 'Интересный способ избавиться от мусора на участке', time: '11:57' },
-      { sender: 'Аня', text: 'Эээ все вернём назад. А вообще мне за эту разработку ещё спасибо скажите 😂', time: '12:06' }
-    ],
-    note: 'Инженерная смекалка высшего уровня — и Андрей сразу раскусил хитрый план с участком!'
-  },
-  {
-    id: 19, round: 3, type: 'friend',
-    prompt: 'Кто прямо перед оплатой путёвки в Турцию объявил в чате: «Мы решили с Дашей в казино, все на красное ставим... Нам пока везёт, нужно отбить отпуск»?',
-    answer: 'natasha',
-    proofDate: '15 июля 2026',
-    proofMsgs: [
-      { sender: 'Наташа', text: 'Ребята, мы решили с Дашей в казино, чтобы там можно было шикануть, а не сидеть в отеле. Все на красное ставим', time: '17:52' },
-      { sender: 'Даша', text: 'В казино очередь на столики, ждем. Мы скромничаем, не привлекаем внимание', time: '20:07' },
-      { sender: 'Наташа', text: 'Нам пока везет, поэтому играем, нужно отбить отпуск', time: '20:11' }
-    ],
-    note: 'Девочки поехали на Немигу оплачивать тур, оставили мужей дома и устроили финансовый триллер в чате!'
-  },
-  {
-    id: 20, round: 3, type: 'friend',
-    prompt: 'Кто разослал всем официальное приглашение «Миссия: День Рождения», раздав титулы «Министр Счастья», «Дерзкая Искра» и «Главный Эксперт по Форточкам»?',
-    answer: 'rubanov',
-    proofDate: '12 апреля 2026',
-    proofMsgs: [
-      { sender: 'Саша Рубанов', text: '🎂 Великолепная Семёрка: Миссия «День Рождения»... @Александр Быков — Главный Эксперт по Форточкам. Самый старый, самый верный и самый... душный.', time: '13:00', me: true },
-      { sender: 'Саша Быков', text: 'Я не приду. Закройте форточки', time: '13:05' },
-      { sender: 'Саша Рубанов', text: 'Хватит душнить вхолостую, приходи делать это профессионально, за столом. Ждём!', time: '13:18', me: true }
-    ],
-    note: 'Так в чате родились официальные супергеройские прозвища всей команды!'
-  },
-  {
-    id: 21, round: 3, type: 'friend',
-    prompt: 'Кто в разгар шуточного спора про «богатеев» козырнул фразой: «У меня и мясо в морозилке есть, и что? Понтоваться, так по полной!»?',
-    answer: 'dasha',
-    proofDate: '15 июля 2026',
-    proofMsgs: [
-      { sender: 'Саша Рубанов', text: 'Да понятно что у тебя есть деньги, нафиг понтоваться очередной раз?', time: '13:46', me: true },
-      { sender: 'Даша', text: 'У меня и мясо в морозилке есть, и что', time: '13:50' },
-      { sender: 'Даша', text: 'Понтоваться, так по полной', time: '13:51' }
-    ],
-    note: 'А вечером того же дня Саша Быков тоже подхватил мем: «Мне то что, у меня есть целый морозильник мяса»!'
-  },
-
-  // ---------- ROUND 4: ПРОДОЛЖИ ФРАЗУ ИЗ ЧАТА (7) ----------
-  {
-    id: 22, round: 4, type: 'choice',
-    prompt: '20 августа 2026, 08:40 утра в Турции. Аня напоминает всем про безопасность в отеле:',
-    quote: '«Не забываем прятать деньги. В чемодан под замок. Ну или <span class="q-blank">...</span>»',
-    quoteMeta: 'Анна Королецкая • 20 августа 2026',
-    options: [
-      'в носки под матрас',
-      'мужикам в трусы',
-      'Быкову в рюкзак — всё равно он всё знает',
-      'в банку из-под турецкого кофе'
-    ],
-    correctIndex: 1,
-    proofDate: '20 августа 2026',
-    proofMsgs: [
-      { sender: 'Аня', text: 'Не забываем прятать деньги. В чемодан под замок. Ну или мужикам в трусы', time: '08:40' },
-      { sender: 'Андрей', text: 'А я думаю откуда у меня деньги в трусах\nНе помню где я был ночью', time: '08:47' }
-    ],
-    note: 'Реакция Андрея через 7 минут сделала это утро легендарным!'
-  },
-  {
-    id: 23, round: 4, type: 'choice',
-    prompt: 'Июль 2024. Наташа предлагает девочкам взять на озеро платья или сарафаны для красивой фотосессии. Даша тут же уточняет:',
-    quote: '«А <span class="q-blank">...</span> можно?»',
-    quoteMeta: 'Дарья Быкова • 9 июля 2024',
-    options: [
-      'свадебное платье и фату',
-      'кигуруми единорога',
-      'кожаный костюм с плёткой',
-      'халат и бигуди'
-    ],
-    correctIndex: 2,
-    proofDate: '9 июля 2024',
-    proofMsgs: [
-      { sender: 'Наташа', text: 'Если есть желание девочки могут взять с собой платье или сарафан, может удастся пофоткаться', time: '22:19' },
-      { sender: 'Даша', text: 'А кожанный костюм с плеткой можно?', time: '22:20' },
-      { sender: 'Наташа', text: 'У тебя будет отдельная фотосессия', time: '22:24' }
-    ],
-    note: 'Не зря Даша носит официальное звание «Дерзкая Искра»!'
-  },
-  {
-    id: 24, round: 4, type: 'choice',
-    prompt: '1 июля 2026, 00:11 ночи. Денис объясняет Даше, почему не приглашает компанию к себе домой:',
-    quote: '«У вас допуска нет, мы гостей вообще не любим). Я так-то собираюсь <span class="q-blank">...</span> и спать»',
-    quoteMeta: 'Денис Черепок • 1 июля 2026',
-    options: [
-      'попить молочка',
-      'досмотреть сериал',
-      'заварить ромашковый чай',
-      'погладить кота'
-    ],
-    correctIndex: 0,
-    proofDate: '1 июля 2026',
-    proofMsgs: [
-      { sender: 'Даша', text: 'Мы будем себя тихо вести и ни чего, ни чего не трогать', time: '00:10' },
-      { sender: 'Денис', text: 'Я так то собираюсь попить молочка и спать.', time: '00:11' },
-      { sender: 'Саша Рубанов', text: 'В шахте?', time: '00:16', me: true }
-    ],
-    note: 'Суровый Пахан с допуском, но на ночь — строго молочко!'
-  },
-  {
-    id: 25, round: 4, type: 'choice',
-    prompt: '21 августа 2026 в Турции. Саша Быков хвастается добытыми тапками в отеле:',
-    quote: '«А у нас есть тапки. Я дрался с <span class="q-blank">...</span> за них»',
-    quoteMeta: 'Александр Быков • 21 августа 2026',
-    options: [
-      'уборщицей и охранником на входе',
-      'аниматором у бассейна',
-      'туристом из соседнего номера',
-      'ресепшионистом. И потом с директором отеля'
-    ],
-    correctIndex: 3,
-    proofDate: '21 августа 2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'А у нас есть тапки', time: '14:17' },
-      { sender: 'Саша Быков', text: 'Я дрался с решепсионистом. И потом с директором отеля за них', time: '14:17' }
-    ],
-    note: 'Вот что значит настоящий хозяин: за тапки и чайник готов дойти до руководства отеля!'
-  },
-  {
-    id: 26, round: 4, type: 'choice',
-    prompt: '5 декабря 2026. Андрей скидывает фото своего питомца и делится жизненным наблюдением:',
-    quote: '«Нашей кошке когда скучно, то она <span class="q-blank">...</span>»',
-    quoteMeta: 'Андрей Королецкий • 5 декабря 2026',
-    options: [
-      'смотрит ковёр',
-      'прячет мои носки под диван',
-      'сидит в пустой коробке от мультиварки',
-      'требует колбасу ровно в 5 утра'
-    ],
-    correctIndex: 0,
-    proofDate: '5 декабря 2026',
-    proofMsgs: [
-      { sender: 'Андрей', text: '[Фото кошки, сосредоточенно глядящей в ковёр на балконе]', time: '11:22' },
-      { sender: 'Андрей', text: 'Нашей кошке когда скучно, то она смотрит ковёр', time: '11:23' }
-    ],
-    note: 'Старый добрый советский телевизор — ковёр — актуален до сих пор!'
-  },
-  {
-    id: 27, round: 4, type: 'choice',
-    prompt: '10 октября 2026. Денис обещает шоколадку тому, кто угадает имя певицы. Наташа мгновенно отвечает «Саша Грей». Андрей шутит, что Наташа разбирается в музыке, а она добивает:',
-    quote: '«Да у меня <span class="q-blank">...</span>)»',
-    quoteMeta: 'Наташа (Любимая Кусака) • 10 октября 2026',
-    options: [
-      'билет на её концерт в Минске',
-      'её песни на звонке стоят',
-      'все её пластинки',
-      'даже автограф на виниле'
-    ],
-    correctIndex: 2,
-    proofDate: '10 октября 2026',
-    proofMsgs: [
-      { sender: 'Денис', text: 'Кто назавет имя певицы тому шоколад.', time: '17:08' },
-      { sender: 'Наташа', text: 'Саша Грей.', time: '17:09' },
-      { sender: 'Андрей', text: 'Ну что поделать, если Наташа в музыке разбирается)', time: '17:10' },
-      { sender: 'Наташа', text: 'Да у меня все ее пластинки)', time: '17:10' }
-    ],
-    note: 'Вместо шоколадки Наташа потом попросила «маленький арбузик» — победитель имеет право!'
-  },
-  {
-    id: 28, round: 4, type: 'choice',
-    prompt: '10 октября 2026. Вся компания собирается к Быковым домой, и тут сам Саша Быков спрашивает: «Так а что брать? Или не приходить лучше?». Саша Рубанов в шоке:',
-    quote: '«Что происходит?! Куда ты собрался приходить? <span class="q-blank">...</span>»',
-    quoteMeta: 'Александр Рубанов • 10 октября 2026',
-    options: [
-      'В свой же подъезд?',
-      'В свою же кухню?',
-      'К своему же холодильнику?',
-      'В гости к собственному коту?'
-    ],
-    correctIndex: 1,
-    proofDate: '10 октября 2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Так а что брать? Или не приходить лучше?', time: '20:19' },
-      { sender: 'Денис', text: 'Бери настрой и иди', time: '20:20' },
-      { sender: 'Саша Рубанов', text: 'Что происходит?! Куда ты собрался приходить? В свою же кухню?', time: '20:26', me: true }
-    ],
-    note: 'Пока Быков ждал 15 минут окончания стирки, компания уже полностью перехватила управление его квартирой!'
-  },
-
-  // ---------- ROUND 5: БЫЛО ИЛИ ВЫДУМКА? (7: 4 правды, 3 выдумки) ----------
-  {
-    id: 29, round: 5, type: 'tf',
-    prompt: 'Денис написал в чате полноценный синопсис фильма «Доярка» со сценаристом Денисио дель Торо, режиссёром Андрео де Ниро и спецэффектами от Иишки.',
-    answer: true,
-    proofDate: '12 октября 2026',
-    proofMsgs: [
-      { sender: 'Денис', text: 'Фильм: Доярка. Популярная в прошлом актриса решила переехать в деревню и там встретила передовика производства и отличного парня. Сценарий: денисио дель торо. Режиссёр: Андрео де ниро. Спецэфекты: Иишка.', time: '07:51' }
-    ],
-    note: 'ЧИСТАЯ ПРАВДА! Оскар за лучший сценарий 2026 года однозначно уходит Денисио дель Торо.'
-  },
-  {
-    id: 30, round: 5, type: 'tf',
-    prompt: 'В Турции Саша Быков перепутал отели и час просидел на чужом лежаке, пока друзья не нашли его по геолокации.',
-    answer: false,
-    proofDate: 'Август 2026 — Проверка фактов',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Ой да скажи ей что пойдешь ловить жемчуг. К утру принесешь маленький стаканчик жемчужин', time: '00:06' }
-    ],
-    note: 'ВЫДУМКА! Саша Быков — главный сыщик, он отели не путает. Зато в Турции он дрался за тапки и советовал Рубанову отпроситься ночью «ловить жемчуг»!'
-  },
-  {
-    id: 31, round: 5, type: 'tf',
-    prompt: 'Однажды в чате стихийно родилась рифмованная цепочка из 9 слов подряд: началась с «Геолокация» от Саши Быкова и через «Самореализация» и «Активация» дошла до «Вибрация» от Даши.',
-    answer: true,
-    proofDate: '9 июля 2024',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Геолокация', time: '20:43' },
-      { sender: 'Наташа', text: 'Самореализация ... анимация ... Пальпация', time: '20:46' },
-      { sender: 'Андрей', text: 'Активация ... Мастурбация', time: '21:23' },
-      { sender: 'Саша Рубанов', text: 'Пенитрация', time: '21:42', me: true },
-      { sender: 'Даша', text: 'Вибрация', time: '21:56' }
-    ],
-    note: 'АБСОЛЮТНАЯ ПРАВДА! Целый час вся компания сочиняла рифмы, пока Саша Быков просто ждал геолокацию на озеро!'
-  },
-  {
-    id: 32, round: 5, type: 'tf',
-    prompt: 'Андрей Королецкий однажды выиграл в чате спор на ящик мороженого «Мараш», угадав точный счёт хоккейного матча.',
-    answer: false,
-    proofDate: '2026 — Проверка фактов',
-    proofMsgs: [
-      { sender: 'Андрей', text: 'А это знаменитое мороженое... Что бы его есть нужна вилка и нож. Очень тягучее', time: '19:58' },
-      { sender: 'Саша Быков', text: '20 секунд и 1-0! Уже 2-0! 4-1! 5-1! Победа!', time: '19:34' }
-    ],
-    note: 'ВЫДУМКА! Про тягучее мороженое «Мараш» вилкой и ножом Андрей действительно рассказывал, а вот хоккейный комментатор в чате — Саша Быков!'
-  },
-  {
-    id: 33, round: 5, type: 'tf',
-    prompt: 'Саша Быков торжественно написал приглашение на свой день рождения со словами «Я не перекладываю свои мысли на возможности чата gpt. Поэтому напишу как умею» — а Саша Рубанов тут же в ответ переписал его текст с идеальной пунктуацией.',
-    answer: true,
-    proofDate: '2 ноября 2026',
-    proofMsgs: [
-      { sender: 'Саша Быков', text: 'Друзья. Я не перекладываю свои мысли на возможности чата gpt. Поэтому напишу как умею. В пятницу 06.11 время 20.00 приглашаю вас ко мне...', time: '21:27' },
-      { sender: 'Саша Рубанов', text: 'Все нормально, я тут, я помогу!\nДрузья! Я решил обойтись без помощи ChatGPT, поэтому напишу как умею. В пятницу, 6 ноября, в 20:00...', time: '21:29', me: true },
-      { sender: 'Саша Быков', text: 'Куда без тебя', time: '21:30' }
-    ],
-    note: 'ПРАВДА! А на следующий день Рубанов ещё и напомнил: «Я помог тебе написать грамотно!»'
-  },
-  {
-    id: 34, round: 5, type: 'tf',
-    prompt: 'Денис Черепок однажды прислал в чат список из 12 салатов на Новый год и потребовал от всех проголосовать до 18:00.',
-    answer: false,
-    proofDate: 'Проверка фактов 2021–2026',
-    proofMsgs: [
-      { sender: 'Денис', text: 'Я кактус.', time: '18:43' },
-      { sender: 'Аня', text: 'Меню написала. Список готов. На закупку завтра. Давайте пока с каждой семьи по 70 рублей', time: '13:14' }
-    ],
-    note: 'ВЫДУМКА! Главный организатор меню, шашлыков, списков и сборов в компании — Аня, а Денис предпочитает лаконичное «Я кактус»!'
-  },
-  {
-    id: 35, round: 5, type: 'tf',
-    prompt: 'За лето 2026 года в чате дважды устраивали настоящую «научную экспертизу» по определению пола пауков по фото — с подробным разбором формы брюшка и «боксёрских перчаток» на педипальпах.',
-    answer: true,
-    proofDate: '8–9 июня и 4 июля 2026',
-    proofMsgs: [
-      { sender: 'Саша Рубанов', text: 'На фото — взрослый паук-кругопряд, и с огромной долей вероятности это девочка... Педипальпы у самцов похожи на «боксерские перчатки»...', time: '23:31', me: true },
-      { sender: 'Андрей', text: 'Это самка (девочка). Большое округлое брюшко... Форма педипальп: у самцов выраженные круглые утолщения...', time: '15:23' },
-      { sender: 'Саша Быков', text: 'Дружище, всегда знал что твои знания огромны. Все теперь пользуются ИИ. Ценю твои познания', time: '15:25' }
-    ],
-    note: '100% ПРАВДА! И отдельный бонус — на фото слепня в июне Саша Рубанов тоже с научной точностью определил пол по «разделяющей линии между зелёными глазами»!'
-  }
-];
+// ===================== 425+ VERIFIED QUESTIONS (from questions.js) =====================
+const QUESTIONS = window.QUIZ_QUESTIONS || [];
 
 // ===================== AUDIO SYNTH (WEB AUDIO API) =====================
 let soundOn = true;
@@ -1842,9 +1369,12 @@ function tickConfetti() {
 }
 
 // ===================== STATE =====================
+const SEEN_KEY = 'semerka_seen_v1';
 let mode = 'coop'; // 'coop' | 'teams'
+let sessionLen = 25; // 15 | 25 | 35 | 0 (all fresh)
 let timerSeconds = 0;
 let selectedRounds = new Set([1, 2, 3, 4, 5]);
+let seenIds = loadSeenIds();
 let teams = [
   { name: 'Быковы', score: 0 },
   { name: 'Королецкие', score: 0 },
@@ -1865,6 +1395,62 @@ let timeLeft = 0;
 let awardedThisQ = new Set();
 let prevScreenBeforeRoster = 'screen-start';
 
+function loadSeenIds() {
+  try {
+    const raw = localStorage.getItem(SEEN_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch (_) {
+    return new Set();
+  }
+}
+function saveSeenIds() {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seenIds]));
+  } catch (_) {}
+}
+function markSeen(id) {
+  seenIds.add(id);
+  saveSeenIds();
+}
+function resetSeenHistory() {
+  seenIds = new Set();
+  saveSeenIds();
+  updateFreshStats();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateFreshStats() {
+  const total = QUESTIONS.length;
+  const fresh = QUESTIONS.filter(q => !seenIds.has(q.id)).length;
+  const seenCnt = total - fresh;
+  const tEl = document.getElementById('stat-total-q');
+  const fEl = document.getElementById('stat-fresh-q');
+  if (tEl) tEl.textContent = total;
+  if (fEl) fEl.textContent = fresh;
+  const bar = document.getElementById('seen-bar');
+  if (bar) {
+    bar.style.display = seenCnt > 0 ? 'flex' : 'none';
+    const sc = document.getElementById('seen-count');
+    if (sc) sc.textContent = `${seenCnt} из ${total}`;
+  }
+  // Update round selector counts
+  ROUNDS.forEach(r => {
+    const el = document.getElementById('rcnt-' + r.id);
+    if (!el) return;
+    const allR = QUESTIONS.filter(q => q.round === r.id);
+    const freshR = allR.filter(q => !seenIds.has(q.id)).length;
+    el.textContent = seenCnt > 0 ? `${freshR}/${allR.length} нов.` : `${allR.length} вопр.`;
+  });
+}
+
 // ===================== INIT UI =====================
 function initStart() {
   const rs = document.getElementById('round-selector');
@@ -1874,12 +1460,13 @@ function initStart() {
       <label class="round-toggle">
         <input type="checkbox" checked onchange="toggleRound(${r.id}, this.checked)" />
         <span>${r.icon} <strong>Раунд ${r.id}:</strong> ${r.name}</span>
-        <span class="rcnt">${cnt} вопр.</span>
+        <span class="rcnt" id="rcnt-${r.id}">${cnt} вопр.</span>
       </label>
     `;
   }).join('');
   renderTeams();
   renderRoster();
+  updateFreshStats();
 }
 
 function renderTeams() {
@@ -1932,6 +1519,11 @@ function setMode(m) {
   document.getElementById('teams-box').classList.toggle('visible', m === 'teams');
 }
 
+function setSessionLen(n) {
+  sessionLen = n;
+  [15, 25, 35, 0].forEach(v => document.getElementById('len-' + v).classList.toggle('active', v === n));
+}
+
 function setTimer(sec) {
   timerSeconds = sec;
   [0, 20, 30].forEach(s => document.getElementById('timer-' + s).classList.toggle('active', s === sec));
@@ -1970,6 +1562,7 @@ function closeRoster() {
 
 function goHome() {
   stopTimer();
+  updateFreshStats();
   showScreen('screen-start');
 }
 
@@ -2005,8 +1598,85 @@ function renderBarChart(targetId) {
 }
 
 // ===================== GAME ENGINE =====================
+function pickBalancedFromPool(pool, count) {
+  if (count <= 0 || pool.length <= count) return shuffle(pool);
+  // Balance across friends if these are friend-answer questions
+  if (pool[0] && pool[0].type === 'friend') {
+    const buckets = {};
+    for (const q of shuffle(pool)) {
+      const key = q.answer || 'other';
+      (buckets[key] = buckets[key] || []).push(q);
+    }
+    const keys = shuffle(Object.keys(buckets));
+    const picked = [];
+    while (picked.length < count) {
+      let added = false;
+      for (const k of keys) {
+        if (buckets[k].length && picked.length < count) {
+          picked.push(buckets[k].pop());
+          added = true;
+        }
+      }
+      if (!added) break;
+    }
+    return shuffle(picked);
+  }
+  return shuffle(pool).slice(0, count);
+}
+
+function cloneWithShuffledOptions(q) {
+  if (q.type !== 'choice') return q;
+  const indexed = q.options.map((text, idx) => ({ text, isRight: idx === q.correctIndex }));
+  const mixed = shuffle(indexed);
+  return {
+    ...q,
+    options: mixed.map(x => x.text),
+    correctIndex: mixed.findIndex(x => x.isRight)
+  };
+}
+
+function buildSessionDeck() {
+  const activeRounds = ROUNDS.map(r => r.id).filter(id => selectedRounds.has(id));
+  if (!activeRounds.length) return [];
+
+  // Calculate quota per round
+  const quotas = {};
+  if (sessionLen === 0) {
+    activeRounds.forEach(r => quotas[r] = 9999);
+  } else {
+    const base = Math.floor(sessionLen / activeRounds.length);
+    let rem = sessionLen % activeRounds.length;
+    activeRounds.forEach(r => {
+      quotas[r] = base + (rem > 0 ? 1 : 0);
+      if (rem > 0) rem--;
+    });
+  }
+
+  const out = [];
+  for (const rId of activeRounds) {
+    const allR = QUESTIONS.filter(q => q.round === rId);
+    const freshR = allR.filter(q => !seenIds.has(q.id));
+    const oldR = allR.filter(q => seenIds.has(q.id));
+    const need = quotas[rId];
+
+    let picked;
+    if (sessionLen === 0) {
+      // Marathon mode: play all fresh in this round (or all if everything was already seen)
+      picked = freshR.length > 0 ? pickBalancedFromPool(freshR, freshR.length) : pickBalancedFromPool(allR, allR.length);
+    } else if (freshR.length >= need) {
+      picked = pickBalancedFromPool(freshR, need);
+    } else {
+      const fromFresh = pickBalancedFromPool(freshR, freshR.length);
+      const fromOld = pickBalancedFromPool(oldR, need - fromFresh.length);
+      picked = [...fromFresh, ...fromOld];
+    }
+    out.push(...picked.map(cloneWithShuffledOptions));
+  }
+  return out;
+}
+
 function startQuiz(customDeck = null) {
-  const chosen = customDeck || QUESTIONS.filter(q => selectedRounds.has(q.round));
+  const chosen = customDeck ? customDeck.map(cloneWithShuffledOptions) : buildSessionDeck();
   if (!chosen.length) {
     alert('Выберите хотя бы один раунд!');
     return;
@@ -2223,6 +1893,7 @@ function revealAnswer(selectedVal, selectedBtn, isTeamsMode, timedOut = false) {
   answered = true;
   stopTimer();
   const q = deck[qIdx];
+  markSeen(q.id);
 
   const correctValStr = q.type === 'choice' ? String(q.correctIndex) : String(q.answer);
   const allBtns = document.querySelectorAll('#answers-container button');
@@ -2387,6 +2058,7 @@ function showFinal() {
   }
 
   renderBarChart('final-bars');
+  updateFreshStats();
 }
 
 function esc(s) {
