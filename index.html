@@ -903,7 +903,7 @@
     }
     .bar-row {
       display: grid;
-      grid-template-columns: 145px 1fr 56px;
+      grid-template-columns: 165px 1fr 82px;
       align-items: center;
       gap: 10px;
       font-size: 13px;
@@ -921,13 +921,184 @@
       transition: width 0.8s ease;
     }
 
+    /* Rich Stats, Awards & Character Titles */
+    .stats-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 18px;
+      flex-wrap: wrap;
+    }
+    .stats-tab {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.18s;
+      text-align: center;
+    }
+    .stats-tab:hover { border-color: var(--viber); }
+    .stats-tab.active {
+      background: linear-gradient(135deg, var(--viber), #ff5c8a);
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(124, 92, 255, 0.35);
+    }
+    .stats-pane { display: none; animation: fadeIn 0.25s ease; }
+    .stats-pane.active { display: block; }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .nick-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      color: #ffe299;
+    }
+    .char-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .cm-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 11px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .cm-val {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .cm-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .char-extra {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .char-extra strong { color: var(--text); }
+    .sig-pill {
+      display: inline-block;
+      background: rgba(124, 92, 255, 0.2);
+      color: #dcd2ff;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 1px 2px;
+    }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+    .award-card {
+      background: rgba(16, 13, 32, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: 0.18s;
+    }
+    .award-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .award-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .award-title-txt {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    .award-val {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(45, 226, 230, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .award-winner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 4px 0;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .award-mini-av {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
+    }
+    .award-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .award-runner { font-size: 11px; color: rgba(255,255,255,0.48); margin-top: 2px; }
+
+    .metric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .metric-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .metric-pill:hover { border-color: var(--cyan); }
+    .metric-pill.active {
+      background: rgba(45, 226, 230, 0.2);
+      border-color: var(--cyan);
+      color: #dfffff;
+    }
+    .chart-caption {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
     @media (max-width: 720px) {
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
       .setup-grid { grid-template-columns: 1fr; }
       .choice-grid { grid-template-columns: 1fr; }
       .tf-grid { grid-template-columns: 1fr; }
       .card { padding: 20px 16px; }
-      .bar-row { grid-template-columns: 112px 1fr 44px; font-size: 12px; }
+      .bar-row { grid-template-columns: 122px 1fr 68px; font-size: 12px; }
     }
   </style>
 </head>
@@ -946,7 +1117,7 @@
         <span>Великолепная Семёрка • Квиз</span>
       </div>
       <div class="top-controls">
-        <button class="icon-btn" id="btn-roster" onclick="toggleRoster()">👥 Участники и статы</button>
+        <button class="icon-btn" id="btn-roster" onclick="toggleRoster()">📊 Статистика и прозвища</button>
         <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 Звук</button>
       </div>
     </header>
@@ -1030,7 +1201,7 @@
 
         <div class="cta-row">
           <button class="btn-primary" onclick="startQuiz()">🚀 Начать квиз</button>
-          <button class="btn-secondary" onclick="toggleRoster()">📊 Посмотреть досье всех 7 друзей</button>
+          <button class="btn-secondary" onclick="toggleRoster()">🏆 Статистика, Оскары и прозвища (2021–2026)</button>
         </div>
       </div>
     </section>
@@ -1040,16 +1211,29 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
-            <h2 style="font-size:22px;">Досье «Великолепной Семёрки»</h2>
-            <p style="color:var(--muted); font-size:14px; margin-top:4px;">Официальные титулы и реальные цифры из переписки 2021–2026</p>
+            <h2 style="font-size:22px;">📊 Статистика, Прозвища и Оскары чата</h2>
+            <p style="color:var(--muted); font-size:14px; margin-top:4px;">Полный разбор 3 407 сообщений «Великолепной Семёрки» за 5.5 лет (2021–2026) — готовые титулы для каждого!</p>
           </div>
           <button class="btn-secondary" style="padding:10px 18px;" onclick="closeRoster()">← Назад</button>
         </div>
 
-        <div class="roster-grid" id="roster-grid"></div>
+        <div class="stats-tabs">
+          <button class="stats-tab active" id="stab-cards" onclick="setStatsTab('cards')">🃏 Досье и прозвища (7)</button>
+          <button class="stats-tab" id="stab-awards" onclick="setStatsTab('awards')">🏆 Оскар чата (20 номинаций)</button>
+          <button class="stats-tab" id="stab-charts" onclick="setStatsTab('charts')">📈 Рейтинги (16 метрик)</button>
+        </div>
 
-        <div class="hof-section">
-          <h3>Активность в чате за 5.5 лет (текстовые сообщения)</h3>
+        <div class="stats-pane active" id="pane-cards">
+          <div class="roster-grid" id="roster-grid"></div>
+        </div>
+
+        <div class="stats-pane" id="pane-awards">
+          <div class="awards-grid" id="awards-grid"></div>
+        </div>
+
+        <div class="stats-pane" id="pane-charts">
+          <div class="metric-pills" id="roster-metric-pills"></div>
+          <div class="chart-caption" id="roster-chart-caption"></div>
           <div class="bar-chart" id="roster-bars"></div>
         </div>
       </div>
@@ -1137,7 +1321,12 @@
 
         <div class="hof-section" style="margin-top:34px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1);">
           <h3>🏅 Зал славы «Великолепной Семёрки» (2021–2026)</h3>
+          <div class="metric-pills" id="final-metric-pills"></div>
+          <div class="chart-caption" id="final-chart-caption"></div>
           <div class="bar-chart" id="final-bars"></div>
+          <div style="text-align:center; margin-top:14px;">
+            <button class="btn-secondary" style="padding:10px 18px; font-size:13px;" onclick="toggleRoster()">🏆 Открыть все 20 номинаций и прозвища →</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1145,7 +1334,7 @@
 
 <script src="./questions.js"></script>
 <script>
-// ===================== FRIENDS ROSTER =====================
+// ===================== FRIENDS ROSTER & DEEP STATS (2021–2026) =====================
 const FRIENDS = [
   {
     id: 'bykov',
@@ -1156,7 +1345,18 @@ const FRIENDS = [
     barColor: '#7c5cff',
     msgs: 994,
     title: 'Главный Эксперт по Форточкам и Сыщик',
-    fact: '994 сообщения (#1 в чате!) и 100% монополия на TikTok — все 24 ссылки за 5.5 лет его. Знает всё про всех и летает на «частном самолёте».'
+    nicknames: ['🎙️ Главный Диктор (994)', '🏁 Последнее слово (91×)', '⚡ Молния ≤1 мин (29%)', '🎵 Король TikTok (24/24)', '🧳 Туроператор (51×)'],
+    fact: '29.2% всего чата и 3 864 слова! 91 раз ставил финальную точку дня, мгновенно отвечает в 29% случаев и держит 100% монополию на TikTok и слово «короче».',
+    stats: {
+      words: 3864, avgLen: 26.0, lexDiv: 45.0, oneWord: 14.5,
+      night: 37, nightPct: 3.9, morning: 53, morningPct: 5.6,
+      peak: '19:00 • Сб', starts: 65, closes: 91, burst: 8, fastPct: 29.1,
+      mentioned: 43, excls: 9, exclsPct: 1.0, qmarks: 88, qmarksPct: 9.3,
+      ellipsis: 3, ellipsisPct: 0.3, smiles: 23, smilesPct: 2.4, emoji: 19,
+      politePct: 1.2, spicyPct: 1.3, links: 55, food: 23, drinks: 19, travel: 51
+    },
+    partner: 'Аня (198×) и Саша Рубанов (143×)',
+    sigWords: ['короче (7/7)', 'самогон (4/4)', 'хоккей (5/6)', 'рыба (5/7)', 'дом охотника (7/12)']
   },
   {
     id: 'anya',
@@ -1167,7 +1367,18 @@ const FRIENDS = [
     barColor: '#ff5c8a',
     msgs: 779,
     title: 'Министр Счастья и Главный Будильник',
-    fact: 'Автор самого первого сообщения в истории чата (7.07.2021). 82 раза открывала день в чате, 68 утренних сообщений — и всего 3 ночных за 5.5 лет!'
+    nicknames: ['🌅 Открыватель дня (82×)', '🍢 Шеф-Шашлычник (57×)', '🤣 Королева Эмодзи (78)', '🎂 Богиня Тортов (7/13)', '😴 Сон по режиму (3 ночи)'],
+    fact: 'Автор самого первого сообщения в истории чата (7.07.2021). 82 раза будила чат с утра, #1 по еде и шашлыкам (14/20) и 0 многоточий за 5.5 лет!',
+    stats: {
+      words: 3135, avgLen: 27.0, lexDiv: 44.3, oneWord: 9.5,
+      night: 3, nightPct: 0.4, morning: 68, morningPct: 9.2,
+      peak: '15:00 • Вс', starts: 82, closes: 45, burst: 10, fastPct: 13.7,
+      mentioned: 21, excls: 3, exclsPct: 0.4, qmarks: 57, qmarksPct: 7.5,
+      ellipsis: 0, ellipsisPct: 0.0, smiles: 1, smilesPct: 0.1, emoji: 78,
+      politePct: 3.7, spicyPct: 1.2, links: 25, food: 57, drinks: 7, travel: 33
+    },
+    partner: 'Саша Быков (177×) и Наташа (77×)',
+    sigWords: ['шашлык (14/19)', 'доброе утро (9/13)', 'покупать (7/7)', 'озеро (6/6)', 'торт (7/13)']
   },
   {
     id: 'andrey',
@@ -1178,7 +1389,18 @@ const FRIENDS = [
     barColor: '#2de2e6',
     msgs: 436,
     title: 'Почётный Кум и Главный Полуночник',
-    fact: '45 сообщений с полуночи до 5 утра (#1 в чате!) и 0 ссылок за 5.5 лет. Танцор с турками, знаток пауков и автор вопроса «Кстати, а Даша дома?»'
+    nicknames: ['🌙 Полуночник (45 ночей)', '🔫 Пулемётчик (11 подряд)', '🤔 Философ «...» (6.7%)', '🌶️ С перчиком (3.0%)', '🚫 0 ссылок за 5.5 лет'],
+    fact: 'Абсолютный лидер по ночным сообщениям (45!), рекордсмен по сериям подряд (11 штук!) и мастер интригующих многоточий. Пик активности — в 22:00!',
+    stats: {
+      words: 1816, avgLen: 26.1, lexDiv: 48.6, oneWord: 20.2,
+      night: 45, nightPct: 10.7, morning: 25, morningPct: 5.9,
+      peak: '22:00 • Чт', starts: 25, closes: 25, burst: 11, fastPct: 21.8,
+      mentioned: 26, excls: 38, exclsPct: 8.7, qmarks: 49, qmarksPct: 11.3,
+      ellipsis: 29, ellipsisPct: 6.7, smiles: 31, smilesPct: 7.1, emoji: 1,
+      politePct: 3.7, spicyPct: 3.0, links: 0, food: 16, drinks: 10, travel: 9
+    },
+    partner: 'Саша Быков (119×) и Саша Рубанов (37×)',
+    sigWords: ['кум (15/43)', 'посидеть (3/3)', 'брюшко (4/4)', 'педипальпы (3/3)', 'ночь (6/8)']
   },
   {
     id: 'rubanov',
@@ -1189,7 +1411,18 @@ const FRIENDS = [
     barColor: '#ffd166',
     msgs: 426,
     title: 'Король «!» и Главный по Егерю',
-    fact: '64 сообщения с восклицательным знаком (почти вдвое больше всех!), 21% вопросов. Автор «Миссии День Рождения» и ценитель красивых стен в отелях.'
+    nicknames: ['❗ Энерджайзер (15.4%)', '❓ Почемучка (20.9%)', '💸 Тролль «богатых» (7/14)', '🛋️ «Может не поедем?» (5×)', '🐕 «Пёс» (9/9)'],
+    fact: '64 сообщения с «!» и 87 вопросов (каждое 5-е сообщение — вопрос!). #2 по длине текстов и улыбкам «)». Создатель официальных титулов всей семёрки.',
+    stats: {
+      words: 2097, avgLen: 33.1, lexDiv: 52.6, oneWord: 12.7,
+      night: 8, nightPct: 3.3, morning: 7, morningPct: 2.9,
+      peak: '13:00 • Сб', starts: 23, closes: 26, burst: 6, fastPct: 21.8,
+      mentioned: 28, excls: 64, exclsPct: 15.4, qmarks: 87, qmarksPct: 20.9,
+      ellipsis: 14, ellipsisPct: 3.4, smiles: 88, smilesPct: 21.2, emoji: 54,
+      politePct: 2.2, spicyPct: 2.4, links: 7, food: 9, drinks: 13, travel: 18
+    },
+    partner: 'Саша Быков (136×) и Аня (64×)',
+    sigWords: ['пёс (9/9)', 'уверен (3/3)', 'богатые/нищеброды (7/14)', 'снежинки (7/10)', 'егерь (4/7)']
   },
   {
     id: 'natasha',
@@ -1200,7 +1433,18 @@ const FRIENDS = [
     barColor: '#2ee59d',
     msgs: 313,
     title: 'Королева YouTube и Острой Иронии',
-    fact: '7 из 9 YouTube-ссылок чата — её. Всегда бьёт точно в цель одной фразой, гроза армрестлинга и стратег по «отбиванию отпуска в казино».'
+    nicknames: ['😇 0% грубостей (Единственная!)', '🎬 Королева YouTube (7/9)', '💎 Словарь 60.3% (#2)', '🚶‍♀️ «Прогуляться» (3/3)', '🎯 Без спама (макс 4 подряд)'],
+    fact: 'Единственная в чате с идеальным нулём грубых слов за 5.5 лет — зато одной ироничной фразой кладёт на лопатки любого. 78% YouTube-ссылок — её!',
+    stats: {
+      words: 1155, avgLen: 24.6, lexDiv: 60.3, oneWord: 15.4,
+      night: 12, nightPct: 3.9, morning: 20, morningPct: 6.5,
+      peak: '14:00 • Сб', starts: 18, closes: 24, burst: 4, fastPct: 24.3,
+      mentioned: 42, excls: 1, exclsPct: 0.3, qmarks: 53, qmarksPct: 17.3,
+      ellipsis: 7, ellipsisPct: 2.3, smiles: 46, smilesPct: 15.0, emoji: 18,
+      politePct: 2.6, spicyPct: 0.0, links: 8, food: 10, drinks: 5, travel: 11
+    },
+    partner: 'Саша Быков (84×) и Аня (68×)',
+    sigWords: ['прогуляться (3/3)', 'Новик (3/4)', 'YouTube (7/9)', 'хочет (4/7)']
   },
   {
     id: 'dasha',
@@ -1211,7 +1455,18 @@ const FRIENDS = [
     barColor: '#f15bb5',
     msgs: 300,
     title: 'Дерзкая Искра и Королева Instagram',
-    fact: '#1 по ссылкам в Instagram (11 штук) и самый лаконичный участник (21% односложных сообщений). Чьи ночные смены знает наизусть весь чат!'
+    nicknames: ['🕊️ Самый Вежливый (4.5%)', '🎯 Снайпер Лаконичности (21%)', '📸 Королева Instagram (11)', '⭐ Звезда упоминаний #2 (46×)', '⚡ Быстрый ответ #2 (26%)'],
+    fact: 'Лидер по вежливости и одновременно по лаконичности (каждое 5-е сообщение — 1 слово). Единственная, чей пиковый день — Среда, а график её ночных смен знает весь чат!',
+    stats: {
+      words: 1105, avgLen: 25.8, lexDiv: 56.3, oneWord: 21.0,
+      night: 10, nightPct: 3.5, morning: 17, morningPct: 6.0,
+      peak: '13:00 • Ср', starts: 21, closes: 18, burst: 8, fastPct: 26.3,
+      mentioned: 46, excls: 2, exclsPct: 0.7, qmarks: 35, qmarksPct: 12.2,
+      ellipsis: 1, ellipsisPct: 0.3, smiles: 3, smilesPct: 1.0, emoji: 2,
+      politePct: 4.5, spicyPct: 0.7, links: 16, food: 2, drinks: 1, travel: 10
+    },
+    partner: 'Аня (59×) и Саша Быков (48×)',
+    sigWords: ['включено (4/4)', 'евро (6/9)', 'дети (10/16)', 'доброе утро (4/13)']
   },
   {
     id: 'denis',
@@ -1222,11 +1477,67 @@ const FRIENDS = [
     barColor: '#00bbf9',
     msgs: 159,
     title: 'Хранитель Мудрости (он же Пахан)',
-    fact: 'Пишет реже всех (159 сообщений), но самые длинные и меткие тексты в среднем — 44.6 символа! 0 ссылок за 5.5 лет. Режиссёр фильма «Доярка».'
+    nicknames: ['👑 Звезда упоминаний #1 (69×)', '📚 Главный Писатель (63.2%)', '📝 Мастер Монолога (44.6 симв.)', '🙂 Король скобки «)» (42.8%)', '🦉 Ночной процент #1 (13.2%)'],
+    fact: 'Парадокс чата: пишет реже всех (4.7%), но говорят о нём ЧАЩЕ ВСЕХ (69 упоминаний!). Самый богатый словарь, 0 ссылок, 0 эмодзи — чистый олдскул и харизма.',
+    stats: {
+      words: 1077, avgLen: 44.6, lexDiv: 63.2, oneWord: 5.7,
+      night: 20, nightPct: 13.2, morning: 5, morningPct: 3.3,
+      peak: '16:00 • Сб', starts: 15, closes: 20, burst: 3, fastPct: 23.3,
+      mentioned: 69, excls: 3, exclsPct: 1.9, qmarks: 21, qmarksPct: 13.2,
+      ellipsis: 6, ellipsisPct: 3.8, smiles: 68, smilesPct: 42.8, emoji: 0,
+      politePct: 3.8, spicyPct: 2.5, links: 0, food: 3, drinks: 4, travel: 6
+    },
+    partner: 'Саша Быков (41×) и Саша Рубанов (32×)',
+    sigWords: ['болен (3/3)', 'смогу (3/6)', 'олдскул «)» (43%)', '0 эмодзи', '0 ссылок']
   }
 ];
 
 const FRIEND_MAP = Object.fromEntries(FRIENDS.map(f => [f.id, f]));
+
+// ===================== 20 CHAT OSCAR AWARDS (FOR NAMING CHARACTERS!) =====================
+const AWARDS = [
+  { icon: '👑', title: 'Главная Звезда Обсуждений', winner: 'denis', val: '69 упоминаний', sub: 'Пишет реже всех, но именно его друзья вспоминают и зовут чаще всех в чате!', runner: '2-е место: Даша (46×), Саша Быков (43×)' },
+  { icon: '🎙️', title: 'Главный Диктор Чата', winner: 'bykov', val: '994 сообщ.', sub: 'Почти треть всех сообщений компании (29.2%) и 3 864 написанных слова!', runner: '2-е место: Аня (779), Андрей (436)' },
+  { icon: '🏁', title: '«Последнее Слово За Мной»', winner: 'bykov', val: '91 день', sub: '91 раз именно его сообщение закрывало переписку дня (вдвое чаще остальных!).', runner: '2-е место: Аня (45), Саша Рубанов (26)' },
+  { icon: '🌅', title: 'Главный Будильник и Жаворонок', winner: 'anya', val: '82 старта', sub: '82 раза открывала новый день, 68 утренних сообщений — и всего 3 ночных за 5.5 лет!', runner: '2-е место: Саша Быков (65), Андрей (25)' },
+  { icon: '⚡', title: 'Молниеносный Ответчик', winner: 'bykov', val: '29.1% ≤1 мин', sub: '289 раз ответил другу меньше чем за 60 секунд — всегда на страже чата!', runner: '2-е место: Даша (26.3%), Наташа (24.3%)' },
+  { icon: '📚', title: 'Главный Писатель и Лингвист', winner: 'denis', val: '63.2% уник.', sub: 'Самый богатый словарный запас и самые длинные тексты в среднем (44.6 символа)!', runner: '2-е место: Наташа (60.3%), Даша (56.3%)' },
+  { icon: '🙂', title: 'Король Олдскульной Скобки «)»', winner: 'denis', val: '42.8% сообщ.', sub: 'Почти половина сообщений со скобкой «)» — и ровно 0 графических эмодзи за 5.5 лет!', runner: '2-е место: Саша Рубанов (21.2%), Наташа (15.0%)' },
+  { icon: '🔫', title: 'Главный Пулемётчик', winner: 'andrey', val: '11 подряд', sub: 'Рекорд по самой длинной неперебитой серии сообщений подряд (ночь 9 августа 2026)!', runner: '2-е место: Аня (10), Быков и Даша (по 8)' },
+  { icon: '🌙', title: 'Ночной Дозор', winner: 'andrey', val: '45 ночей', sub: 'Больше всех сообщений с полуночи до 5 утра (а по доле ночных #1 — Денис с 13.2%!)', runner: '2-е место: Саша Быков (37), Денис (20)' },
+  { icon: '🤔', title: 'Философ Многоточий «...»', winner: 'andrey', val: '6.7% (29×)', sub: 'Мастер интриги и драматической паузы. Для сравнения — у Ани ровно 0 многоточий!', runner: '2-е место: Денис (3.8%), Саша Рубанов (3.4%)' },
+  { icon: '❗', title: 'Энерджайзер Чата', winner: 'rubanov', val: '15.4% с «!»', sub: '64 сообщения с восклицательным знаком — почти вдвое больше ближайшего соперника!', runner: '2-е место: Андрей (8.7%), Денис (1.9%)' },
+  { icon: '❓', title: 'Главный Следователь («Почемучка»)', winner: 'rubanov', val: '20.9% с «?»', sub: '87 вопросительных сообщений — каждое пятое сообщение со знаком вопроса!', runner: '2-е место: Наташа (17.3%), Денис (13.2%)' },
+  { icon: '😇', title: 'Эталон Культуры Речи', winner: 'natasha', val: '0.0% грубости', sub: 'Единственная в чате с идеальным нулём крепких словечек — побеждает чистой иронией!', runner: '2-е место: Даша (0.7%), Аня (1.2%)' },
+  { icon: '🕊️', title: 'Самый Вежливый Персонаж', winner: 'dasha', val: '4.5% вежл.', sub: 'Чемпион по «добрый день», «спасибо» и «пожалуйста» — даже в спорах про богатеев!', runner: '2-е место: Денис (3.8%), Аня и Андрей (3.7%)' },
+  { icon: '🎯', title: 'Снайпер Лаконичности', winner: 'dasha', val: '21.0% (1 слово)', sub: 'Каждое пятое сообщение — ровно одно слово. Краткость — сестра таланта!', runner: '2-е место: Андрей (20.2%), Наташа (15.4%)' },
+  { icon: '🌶️', title: 'Самый Экспрессивный («С перчиком»)', winner: 'andrey', val: '3.0% перчика', sub: 'Говорит прямо, душевно и без лишних фильтров!', runner: '2-е место: Денис (2.5%), Саша Рубанов (2.4%)' },
+  { icon: '🍢', title: 'Шеф-Повар и Главный Гурман', winner: 'anya', val: '57 про еду', sub: 'Шашлык (14/19), торты (7/13), картошка, арбузы — накормит всю компанию!', runner: '2-е место: Саша Быков (23), Андрей (16)' },
+  { icon: '🤣', title: 'Королева Эмодзи', winner: 'anya', val: '78 эмодзи', sub: 'Абсолютный рекорд (любимый — 🤣 16 раз!). Почти не использует скобки «)».', runner: '2-е место: Саша Рубанов (54), Быков (19)' },
+  { icon: '🎵', title: 'Медиа-Монополист (TikTok)', winner: 'bykov', val: '24/24 TikTok', sub: '100% всех TikTok-ссылок и 55 ссылок всего (больше, чем у всех остальных вместе!).', runner: 'Instagram #1: Даша (11) • YouTube #1: Наташа (7/9)' },
+  { icon: '🧳', title: 'Туроператор и Сомелье', winner: 'bykov', val: '51 отдых / 19 бар', sub: '#1 по теме путешествий/моря (51) и напитков (19), и 100% монополия на «самогон»!', runner: 'Отдых #2: Аня (33) • Напитки #2: Рубанов (13)' }
+];
+
+// ===================== 16 INTERACTIVE LEADERBOARD METRICS =====================
+const METRICS = [
+  { id: 'msgs', label: '💬 Сообщений', unit: '', caption: 'Общее количество текстовых сообщений в чате за 2021–2026 гг.', fn: f => f.msgs },
+  { id: 'mentioned', label: '👑 Упоминания', unit: '×', caption: 'Сколько раз этого человека упоминали другие друзья (главная звезда обсуждений!)', fn: f => f.stats.mentioned },
+  { id: 'avgLen', label: '📝 Средняя длина', unit: ' симв.', caption: 'Средняя длина одного сообщения (без ссылок и копипаст)', fn: f => f.stats.avgLen },
+  { id: 'lexDiv', label: '📚 Словарь (%)', unit: '%', caption: 'Богатство речи: процент уникальных слов от всех написанных слов', fn: f => f.stats.lexDiv },
+  { id: 'fastPct', label: '⚡ Ответ ≤1 мин', unit: '%', caption: 'Доля сообщений, отправленных в ответ другу в течение 1 минуты', fn: f => f.stats.fastPct },
+  { id: 'starts', label: '🌅 Старт дня', unit: '×', caption: 'Сколько раз человек первым открывал переписку нового дня', fn: f => f.stats.starts },
+  { id: 'closes', label: '🏁 Последнее слово', unit: '×', caption: 'Сколько раз сообщение человека оставалось последним за день', fn: f => f.stats.closes },
+  { id: 'night', label: '🌙 Ночь (00–05)', unit: '', caption: 'Количество сообщений, отправленных с полуночи до 5:59 утра', fn: f => f.stats.night },
+  { id: 'morning', label: '☀️ Утро (06–09)', unit: '', caption: 'Количество сообщений, отправленных с 6:00 до 9:59 утра', fn: f => f.stats.morning },
+  { id: 'exclsPct', label: '❗ Восклицания', unit: '%', caption: 'Процент сообщений с восклицательным знаком «!»', fn: f => f.stats.exclsPct },
+  { id: 'qmarksPct', label: '❓ Вопросы', unit: '%', caption: 'Процент сообщений со знаком вопроса «?»', fn: f => f.stats.qmarksPct },
+  { id: 'smilesPct', label: '🙂 Скобки «)»', unit: '%', caption: 'Процент сообщений с текстовой улыбкой «)»', fn: f => f.stats.smilesPct },
+  { id: 'emoji', label: '🤣 Эмодзи', unit: '', caption: 'Общее количество графических эмодзи за 5.5 лет', fn: f => f.stats.emoji },
+  { id: 'politePct', label: '🕊️ Вежливость', unit: '%', caption: 'Доля сообщений с вежливыми словами («спасибо», «доброе утро», «пожалуйста»)', fn: f => f.stats.politePct },
+  { id: 'oneWord', label: '🎯 Краткость', unit: '%', caption: 'Процент сообщений, состоящих ровно из одного короткого слова', fn: f => f.stats.oneWord },
+  { id: 'burst', label: '🔫 Серия подряд', unit: '×', caption: 'Рекорд сообщений подряд от одного автора без перебивания', fn: f => f.stats.burst }
+];
+let currentMetricId = 'msgs';
 
 // ===================== 5 ROUNDS METADATA =====================
 const ROUNDS = [
@@ -1566,6 +1877,13 @@ function goHome() {
   showScreen('screen-start');
 }
 
+function setStatsTab(tab) {
+  ['cards', 'awards', 'charts'].forEach(t => {
+    document.getElementById('stab-' + t).classList.toggle('active', t === tab);
+    document.getElementById('pane-' + t).classList.toggle('active', t === tab);
+  });
+}
+
 function renderRoster() {
   document.getElementById('roster-grid').innerHTML = FRIENDS.map(f => `
     <div class="legend-card">
@@ -1576,25 +1894,86 @@ function renderRoster() {
           <div class="legend-title">${f.title}</div>
         </div>
       </div>
+      <div class="badge-row">
+        ${f.nicknames.map(n => `<span class="nick-badge">${n}</span>`).join('')}
+      </div>
       <div class="legend-fact">${f.fact}</div>
-      <div class="legend-msgs">💬 ${f.msgs} сообщений</div>
+      <div class="char-metrics">
+        <div class="cm-box"><div class="cm-val">${f.msgs}</div><div class="cm-lbl">сообщений</div></div>
+        <div class="cm-box"><div class="cm-val">${f.stats.words}</div><div class="cm-lbl">слов</div></div>
+        <div class="cm-box"><div class="cm-val">${f.stats.avgLen}</div><div class="cm-lbl">ср. длина</div></div>
+        <div class="cm-box"><div class="cm-val">${f.stats.lexDiv}%</div><div class="cm-lbl">словарь</div></div>
+        <div class="cm-box"><div class="cm-val">${f.stats.mentioned}×</div><div class="cm-lbl">упоминаний</div></div>
+        <div class="cm-box"><div class="cm-val">${f.stats.peak.split(' ')[0]}</div><div class="cm-lbl">пик (${f.stats.peak.split('• ')[1]})</div></div>
+      </div>
+      <div class="char-extra">
+        <div>🤝 Чаще общается с: <strong>${f.partner}</strong></div>
+        <div>🏷️ Фирменные слова: ${f.sigWords.map(w => `<span class="sig-pill">${w}</span>`).join('')}</div>
+      </div>
     </div>
   `).join('');
 
-  renderBarChart('roster-bars');
+  document.getElementById('awards-grid').innerHTML = AWARDS.map(a => {
+    const f = FRIEND_MAP[a.winner];
+    return `
+      <div class="award-card">
+        <div class="award-top">
+          <div class="award-title-txt">${a.icon} ${a.title}</div>
+          <div class="award-val">${a.val}</div>
+        </div>
+        <div class="award-winner">
+          <div class="award-mini-av" style="background:${f.color}">${f.emoji}</div>
+          <span>${f.name}</span>
+        </div>
+        <div class="award-sub">${a.sub}</div>
+        <div class="award-runner">${a.runner}</div>
+      </div>
+    `;
+  }).join('');
+
+  renderMetricControls('roster-metric-pills', 'roster-bars', 'roster-chart-caption');
+  renderMetricControls('final-metric-pills', 'final-bars', 'final-chart-caption');
 }
 
-function renderBarChart(targetId) {
-  const maxM = Math.max(...FRIENDS.map(f => f.msgs));
-  document.getElementById(targetId).innerHTML = FRIENDS.map(f => `
-    <div class="bar-row">
-      <span>${f.emoji} ${f.name}</span>
-      <div class="bar-bg">
-        <div class="bar-fill" style="width:${(f.msgs / maxM * 100).toFixed(1)}%; background:${f.barColor};"></div>
+function renderMetricControls(pillsId, barsId, captionId) {
+  const pEl = document.getElementById(pillsId);
+  if (pEl) {
+    pEl.innerHTML = METRICS.map(m => `
+      <button class="metric-pill ${m.id === currentMetricId ? 'active' : ''}" onclick="selectMetric('${m.id}')">${m.label}</button>
+    `).join('');
+  }
+  renderBarChart(barsId, captionId);
+}
+
+function selectMetric(id) {
+  currentMetricId = id;
+  renderMetricControls('roster-metric-pills', 'roster-bars', 'roster-chart-caption');
+  renderMetricControls('final-metric-pills', 'final-bars', 'final-chart-caption');
+}
+
+function renderBarChart(targetId, captionId = null) {
+  const m = METRICS.find(x => x.id === currentMetricId) || METRICS[0];
+  if (captionId) {
+    const cap = document.getElementById(captionId);
+    if (cap) cap.textContent = m.caption;
+  }
+  const sorted = [...FRIENDS].sort((a, b) => m.fn(b) - m.fn(a));
+  const maxV = Math.max(...sorted.map(m.fn), 1);
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  el.innerHTML = sorted.map((f, idx) => {
+    const val = m.fn(f);
+    const pct = maxV > 0 ? (val / maxV * 100).toFixed(1) : 0;
+    return `
+      <div class="bar-row">
+        <span>${idx === 0 ? '👑 ' : ''}${f.emoji} ${f.name}</span>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width:${pct}%; background:${f.barColor};"></div>
+        </div>
+        <span style="text-align:right; color:var(--cyan); white-space:nowrap;">${val}${m.unit}</span>
       </div>
-      <span style="text-align:right; color:var(--cyan);">${f.msgs}</span>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 // ===================== GAME ENGINE =====================
@@ -2057,7 +2436,7 @@ function showFinal() {
     }
   }
 
-  renderBarChart('final-bars');
+  renderMetricControls('final-metric-pills', 'final-bars', 'final-chart-caption');
   updateFreshStats();
 }
 
