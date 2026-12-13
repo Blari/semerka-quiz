@@ -1128,25 +1128,25 @@
         <div class="hero-badge">⚡ На основе реального чата Viber • 2021–2026</div>
         <h1>Великолепная Семёрка:<br/>Кто это сказал?!</h1>
         <p class="hero-sub">
-          Мы проанализировали всю 5.5-летнюю историю вашей беседы — от самого первого сообщения 7 июля 2021 года
-          до турецких ночей, «Доярки», споров про вид на море и ночных квестов. Посмотрим, как хорошо вы знаете друг друга!
+          Мы объединили 5.5-летнюю историю ДВУХ ваших чатов («Великолепная семёрка» + «Группа лучших») — от 2021 года,
+          мотоблока-Теслы, задачки про черепах и «у тебя жена много зарабатывает» до турецких ночей и «Доярки»!
         </p>
 
         <div class="stats-strip">
           <div class="stat-box">
-            <div class="stat-num">3 470</div>
-            <div class="stat-lbl">сообщений в архиве</div>
+            <div class="stat-num">10 171</div>
+            <div class="stat-lbl">сообщений (2 чата)</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">5.5 лет</div>
-            <div class="stat-lbl">7.07.2021 — 12.12.2026</div>
+            <div class="stat-num">2021–26</div>
+            <div class="stat-lbl">5.5 лет истории</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num" id="stat-total-q">425</div>
+            <div class="stat-num" id="stat-total-q">964</div>
             <div class="stat-lbl">уникальных вопросов</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num" id="stat-fresh-q" style="color:var(--green);">425</div>
+            <div class="stat-num" id="stat-fresh-q" style="color:var(--green);">964</div>
             <div class="stat-lbl">свежих в запасе</div>
           </div>
         </div>
@@ -1185,6 +1185,13 @@
               <button class="seg-btn" id="len-0" onclick="setSessionLen(0)">♾️ Все</button>
             </div>
 
+            <div class="setup-title" style="margin-top: 14px;">Эпоха вопросов</div>
+            <div class="seg-group">
+              <button class="seg-btn active" id="era-mix" onclick="setEra('mix')">🎲 Все годы</button>
+              <button class="seg-btn" id="era-retro" onclick="setEra('retro')">🕰️ 2021–2025</button>
+              <button class="seg-btn" id="era-fresh" onclick="setEra('fresh')">✨ 2026</button>
+            </div>
+
             <div class="setup-title" style="margin-top: 14px;">Таймер на вопрос</div>
             <div class="seg-group">
               <button class="seg-btn active" id="timer-0" onclick="setTimer(0)">Без таймера</button>
@@ -1212,7 +1219,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <div>
             <h2 style="font-size:22px;">📊 Статистика, Прозвища и Оскары чата</h2>
-            <p style="color:var(--muted); font-size:14px; margin-top:4px;">Полный разбор 3 407 сообщений «Великолепной Семёрки» за 5.5 лет (2021–2026) — готовые титулы для каждого!</p>
+            <p style="color:var(--muted); font-size:14px; margin-top:4px;">Полный объединённый разбор 10 171 сообщения из ДВУХ чатов («Великолепная семёрка» + «Группа лучших», 2021–2026) — готовые титулы для каждого!</p>
           </div>
           <button class="btn-secondary" style="padding:10px 18px;" onclick="closeRoster()">← Назад</button>
         </div>
@@ -1334,7 +1341,7 @@
 
 <script src="./questions.js"></script>
 <script>
-// ===================== FRIENDS ROSTER & DEEP STATS (2021–2026) =====================
+// ===================== FRIENDS ROSTER & DEEP STATS (2 CHATS, 10,171 MSGS, 2021–2026) =====================
 const FRIENDS = [
   {
     id: 'bykov',
@@ -1343,20 +1350,20 @@ const FRIENDS = [
     emoji: '🕵️',
     color: 'linear-gradient(135deg, #7c5cff, #4a90ff)',
     barColor: '#7c5cff',
-    msgs: 994,
-    title: 'Главный Эксперт по Форточкам и Сыщик',
-    nicknames: ['🎙️ Главный Диктор (994)', '🏁 Последнее слово (91×)', '⚡ Молния ≤1 мин (29%)', '🎵 Король TikTok (24/24)', '🧳 Туроператор (51×)'],
-    fact: '29.2% всего чата и 3 864 слова! 91 раз ставил финальную точку дня, мгновенно отвечает в 29% случаев и держит 100% монополию на TikTok и слово «короче».',
+    msgs: 2695,
+    title: 'Главный Эксперт по Форточкам и Король TikTok',
+    nicknames: ['🎙️ Главный Диктор (2 695)', '🎵 Монополист TikTok (95/101)', '🏁 Последнее слово (234×)', '⚡ Молния ≤1 мин (30.6%)', '🧳 Туроператор (97×)'],
+    fact: 'Абсолютный #1 в обоих чатах (26.5% всех сообщений и 10 959 слов — целая повесть!). Отправил 94% всех TikTok-ссылок компании, 234 раза ставил точку дня и всегда валит титана.',
     stats: {
-      words: 3864, avgLen: 26.0, lexDiv: 45.0, oneWord: 14.5,
-      night: 37, nightPct: 3.9, morning: 53, morningPct: 5.6,
-      peak: '19:00 • Сб', starts: 65, closes: 91, burst: 8, fastPct: 29.1,
-      mentioned: 43, excls: 9, exclsPct: 1.0, qmarks: 88, qmarksPct: 9.3,
-      ellipsis: 3, ellipsisPct: 0.3, smiles: 23, smilesPct: 2.4, emoji: 19,
-      politePct: 1.2, spicyPct: 1.3, links: 55, food: 23, drinks: 19, travel: 51
+      words: 10959, avgLen: 27.4, lexDiv: 35.5, oneWord: 13.1,
+      night: 49, nightPct: 1.9, morning: 128, morningPct: 5.0,
+      peak: '20:00 • Сб', starts: 202, closes: 234, burst: 8, fastPct: 30.6,
+      mentioned: 170, excls: 22, exclsPct: 0.9, qmarks: 256, qmarksPct: 10.1,
+      ellipsis: 6, ellipsisPct: 0.2, smiles: 51, smilesPct: 2.0, emoji: 63,
+      politePct: 1.6, spicyPct: 1.6, links: 164, food: 73, drinks: 74, travel: 97
     },
-    partner: 'Аня (198×) и Саша Рубанов (143×)',
-    sigWords: ['короче (7/7)', 'самогон (4/4)', 'хоккей (5/6)', 'рыба (5/7)', 'дом охотника (7/12)']
+    partner: 'Саша Рубанов (494×) и Аня (442×)',
+    sigWords: ['короче (14/21)', 'TikTok (95/101)', 'явно (9/11)', 'похоже (12/17)', 'работа (185×)']
   },
   {
     id: 'anya',
@@ -1365,42 +1372,20 @@ const FRIENDS = [
     emoji: '☀️',
     color: 'linear-gradient(135deg, #ff5c8a, #ff9a5c)',
     barColor: '#ff5c8a',
-    msgs: 779,
-    title: 'Министр Счастья и Главный Будильник',
-    nicknames: ['🌅 Открыватель дня (82×)', '🍢 Шеф-Шашлычник (57×)', '🤣 Королева Эмодзи (78)', '🎂 Богиня Тортов (7/13)', '😴 Сон по режиму (3 ночи)'],
-    fact: 'Автор самого первого сообщения в истории чата (7.07.2021). 82 раза будила чат с утра, #1 по еде и шашлыкам (14/20) и 0 многоточий за 5.5 лет!',
+    msgs: 2070,
+    title: 'Министр Счастья, Шеф и Главный Будильник',
+    nicknames: ['🌅 Открыватель дня (266×)', '🔫 Пулемётчик (13 подряд)', '🤣 Королева Эмодзи (241)', '📸 Королева Instagram (57)', '🍢 Шеф-Гурман (104×)'],
+    fact: 'Автор первого сообщения в истории (7.07.2021). 266 раз открывала новый день, рекордсмен по сериям подряд (13 сообщений!), #1 по еде, напиткам, эмодзи и Instagram — и 0 многоточий!',
     stats: {
-      words: 3135, avgLen: 27.0, lexDiv: 44.3, oneWord: 9.5,
-      night: 3, nightPct: 0.4, morning: 68, morningPct: 9.2,
-      peak: '15:00 • Вс', starts: 82, closes: 45, burst: 10, fastPct: 13.7,
-      mentioned: 21, excls: 3, exclsPct: 0.4, qmarks: 57, qmarksPct: 7.5,
-      ellipsis: 0, ellipsisPct: 0.0, smiles: 1, smilesPct: 0.1, emoji: 78,
-      politePct: 3.7, spicyPct: 1.2, links: 25, food: 57, drinks: 7, travel: 33
+      words: 8331, avgLen: 27.3, lexDiv: 34.3, oneWord: 9.6,
+      night: 24, nightPct: 1.2, morning: 174, morningPct: 8.8,
+      peak: '11:00 • Пт', starts: 266, closes: 191, burst: 13, fastPct: 12.3,
+      mentioned: 76, excls: 10, exclsPct: 0.5, qmarks: 166, qmarksPct: 8.4,
+      ellipsis: 0, ellipsisPct: 0.0, smiles: 2, smilesPct: 0.1, emoji: 241,
+      politePct: 4.2, spicyPct: 1.8, links: 100, food: 104, drinks: 77, travel: 91
     },
-    partner: 'Саша Быков (177×) и Наташа (77×)',
-    sigWords: ['шашлык (14/19)', 'доброе утро (9/13)', 'покупать (7/7)', 'озеро (6/6)', 'торт (7/13)']
-  },
-  {
-    id: 'andrey',
-    name: 'Андрей',
-    fullName: 'Андрей Королецкий',
-    emoji: '🌙',
-    color: 'linear-gradient(135deg, #2de2e6, #3a7bd5)',
-    barColor: '#2de2e6',
-    msgs: 436,
-    title: 'Почётный Кум и Главный Полуночник',
-    nicknames: ['🌙 Полуночник (45 ночей)', '🔫 Пулемётчик (11 подряд)', '🤔 Философ «...» (6.7%)', '🌶️ С перчиком (3.0%)', '🚫 0 ссылок за 5.5 лет'],
-    fact: 'Абсолютный лидер по ночным сообщениям (45!), рекордсмен по сериям подряд (11 штук!) и мастер интригующих многоточий. Пик активности — в 22:00!',
-    stats: {
-      words: 1816, avgLen: 26.1, lexDiv: 48.6, oneWord: 20.2,
-      night: 45, nightPct: 10.7, morning: 25, morningPct: 5.9,
-      peak: '22:00 • Чт', starts: 25, closes: 25, burst: 11, fastPct: 21.8,
-      mentioned: 26, excls: 38, exclsPct: 8.7, qmarks: 49, qmarksPct: 11.3,
-      ellipsis: 29, ellipsisPct: 6.7, smiles: 31, smilesPct: 7.1, emoji: 1,
-      politePct: 3.7, spicyPct: 3.0, links: 0, food: 16, drinks: 10, travel: 9
-    },
-    partner: 'Саша Быков (119×) и Саша Рубанов (37×)',
-    sigWords: ['кум (15/43)', 'посидеть (3/3)', 'брюшко (4/4)', 'педипальпы (3/3)', 'ночь (6/8)']
+    partner: 'Саша Быков (412×) и Наташа (269×)',
+    sigWords: ['давайте (48/89)', 'шашлык (18/24)', 'кум (47/101)', 'кусака (18/20)', 'Instagram (57)']
   },
   {
     id: 'rubanov',
@@ -1409,20 +1394,20 @@ const FRIENDS = [
     emoji: '⚡',
     color: 'linear-gradient(135deg, #ffd166, #ff7b54)',
     barColor: '#ffd166',
-    msgs: 426,
-    title: 'Король «!» и Главный по Егерю',
-    nicknames: ['❗ Энерджайзер (15.4%)', '❓ Почемучка (20.9%)', '💸 Тролль «богатых» (7/14)', '🛋️ «Может не поедем?» (5×)', '🐕 «Пёс» (9/9)'],
-    fact: '64 сообщения с «!» и 87 вопросов (каждое 5-е сообщение — вопрос!). #2 по длине текстов и улыбкам «)». Создатель официальных титулов всей семёрки.',
+    msgs: 1661,
+    title: 'Король «!», Главный по Егерю и Репетитор Черепах',
+    nicknames: ['❗ Энерджайзер (14.3%)', '❓ 314 вопросов (#1 шт.)', '🐢 Черепаха (23/24)', '🙂 695 скобок «)» (#1 шт.)', '📝 40.8 симв. (#2 длина)'],
+    fact: '1 661 сообщение и почти 10 000 слов! Абсолютный лидер по восклицательным знакам (231!), вопросам (314!) и скобкам «)» (695!). Легендарный объяснятель задачки про двух черепах и верёвочку.',
     stats: {
-      words: 2097, avgLen: 33.1, lexDiv: 52.6, oneWord: 12.7,
-      night: 8, nightPct: 3.3, morning: 7, morningPct: 2.9,
-      peak: '13:00 • Сб', starts: 23, closes: 26, burst: 6, fastPct: 21.8,
-      mentioned: 28, excls: 64, exclsPct: 15.4, qmarks: 87, qmarksPct: 20.9,
-      ellipsis: 14, ellipsisPct: 3.4, smiles: 88, smilesPct: 21.2, emoji: 54,
-      politePct: 2.2, spicyPct: 2.4, links: 7, food: 9, drinks: 13, travel: 18
+      words: 9736, avgLen: 40.8, lexDiv: 37.2, oneWord: 10.2,
+      night: 19, nightPct: 1.9, morning: 24, morningPct: 2.4,
+      peak: '13:00 • Сб', starts: 124, closes: 141, burst: 6, fastPct: 20.7,
+      mentioned: 95, excls: 231, exclsPct: 14.3, qmarks: 314, qmarksPct: 19.4,
+      ellipsis: 58, ellipsisPct: 3.6, smiles: 695, smilesPct: 43.0, emoji: 80,
+      politePct: 1.8, spicyPct: 2.3, links: 43, food: 34, drinks: 56, travel: 33
     },
-    partner: 'Саша Быков (136×) и Аня (64×)',
-    sigWords: ['пёс (9/9)', 'уверен (3/3)', 'богатые/нищеброды (7/14)', 'снежинки (7/10)', 'егерь (4/7)']
+    partner: 'Саша Быков (514×) и Аня (214×)',
+    sigWords: ['черепаха (23/24)', 'веревочка (10/10)', 'михалыч (21/29)', 'черепок (21/31)', 'драники с коньяком']
   },
   {
     id: 'natasha',
@@ -1431,42 +1416,42 @@ const FRIENDS = [
     emoji: '🎬',
     color: 'linear-gradient(135deg, #2ee59d, #1ea896)',
     barColor: '#2ee59d',
-    msgs: 313,
-    title: 'Королева YouTube и Острой Иронии',
-    nicknames: ['😇 0% грубостей (Единственная!)', '🎬 Королева YouTube (7/9)', '💎 Словарь 60.3% (#2)', '🚶‍♀️ «Прогуляться» (3/3)', '🎯 Без спама (макс 4 подряд)'],
-    fact: 'Единственная в чате с идеальным нулём грубых слов за 5.5 лет — зато одной ироничной фразой кладёт на лопатки любого. 78% YouTube-ссылок — её!',
+    msgs: 1325,
+    title: 'Королева YouTube, Пилатеса и Острой Иронии',
+    nicknames: ['😇 Эталон культуры (0.3%)', '❓ Почемучка #1 (19.9%)', '🎬 Королева YouTube (39)', '😂 Хохотун #1 (57×)', '🧘 Амбассадор пилатеса (8/9)'],
+    fact: 'Самая чистая речь в компании (0.3% на 1 325 сообщений!), зато одной ироничной фразой кладёт на лопатки любого. 72% всех YouTube-ссылок — её, и #2 по упоминаниям (174×)!',
     stats: {
-      words: 1155, avgLen: 24.6, lexDiv: 60.3, oneWord: 15.4,
-      night: 12, nightPct: 3.9, morning: 20, morningPct: 6.5,
-      peak: '14:00 • Сб', starts: 18, closes: 24, burst: 4, fastPct: 24.3,
-      mentioned: 42, excls: 1, exclsPct: 0.3, qmarks: 53, qmarksPct: 17.3,
-      ellipsis: 7, ellipsisPct: 2.3, smiles: 46, smilesPct: 15.0, emoji: 18,
-      politePct: 2.6, spicyPct: 0.0, links: 8, food: 10, drinks: 5, travel: 11
+      words: 5971, avgLen: 32.7, lexDiv: 43.7, oneWord: 12.6,
+      night: 41, nightPct: 3.3, morning: 84, morningPct: 6.7,
+      peak: '13:00 • Пт', starts: 155, closes: 128, burst: 6, fastPct: 23.2,
+      mentioned: 174, excls: 25, exclsPct: 2.0, qmarks: 252, qmarksPct: 19.9,
+      ellipsis: 31, ellipsisPct: 2.4, smiles: 278, smilesPct: 21.9, emoji: 111,
+      politePct: 3.3, spicyPct: 0.3, links: 71, food: 27, drinks: 32, travel: 36
     },
-    partner: 'Саша Быков (84×) и Аня (68×)',
-    sigWords: ['прогуляться (3/3)', 'Новик (3/4)', 'YouTube (7/9)', 'хочет (4/7)']
+    partner: 'Саша Быков (299×) и Аня (265×)',
+    sigWords: ['пилатес (8/9)', 'экскурсия (5/5)', 'YouTube (39/54)', 'жена зарабатывает (5×)']
   },
   {
-    id: 'dasha',
-    name: 'Даша',
-    fullName: 'Дарья Быкова',
-    emoji: '✨',
-    color: 'linear-gradient(135deg, #f15bb5, #9b5de5)',
-    barColor: '#f15bb5',
-    msgs: 300,
-    title: 'Дерзкая Искра и Королева Instagram',
-    nicknames: ['🕊️ Самый Вежливый (4.5%)', '🎯 Снайпер Лаконичности (21%)', '📸 Королева Instagram (11)', '⭐ Звезда упоминаний #2 (46×)', '⚡ Быстрый ответ #2 (26%)'],
-    fact: 'Лидер по вежливости и одновременно по лаконичности (каждое 5-е сообщение — 1 слово). Единственная, чей пиковый день — Среда, а график её ночных смен знает весь чат!',
+    id: 'andrey',
+    name: 'Андрей',
+    fullName: 'Андрей Королецкий',
+    emoji: '🌙',
+    color: 'linear-gradient(135deg, #2de2e6, #3a7bd5)',
+    barColor: '#2de2e6',
+    msgs: 963,
+    title: 'Почётный Кум, Полуночник и Философ Многоточий',
+    nicknames: ['🌙 Ночной Дозор (77 / 8.2%)', '🤔 Мастер «...» (11.3% / 107×)', '🌶️ С перчиком #1 (3.4%)', '🧘 Анти-Эмодзи (2 на 963!)', '🔫 Серия 11 подряд (#2)'],
+    fact: 'Главный ночной житель (77 ночей, пик в 22:00!), мастер драматических многоточий (в 3 раза чаще всех!) и монах аскетизма: всего 2 графических эмодзи за 5.5 лет!',
     stats: {
-      words: 1105, avgLen: 25.8, lexDiv: 56.3, oneWord: 21.0,
-      night: 10, nightPct: 3.5, morning: 17, morningPct: 6.0,
-      peak: '13:00 • Ср', starts: 21, closes: 18, burst: 8, fastPct: 26.3,
-      mentioned: 46, excls: 2, exclsPct: 0.7, qmarks: 35, qmarksPct: 12.2,
-      ellipsis: 1, ellipsisPct: 0.3, smiles: 3, smilesPct: 1.0, emoji: 2,
-      politePct: 4.5, spicyPct: 0.7, links: 16, food: 2, drinks: 1, travel: 10
+      words: 3875, avgLen: 25.4, lexDiv: 40.4, oneWord: 18.9,
+      night: 77, nightPct: 8.2, morning: 56, morningPct: 6.0,
+      peak: '22:00 • Сб', starts: 57, closes: 72, burst: 11, fastPct: 23.4,
+      mentioned: 76, excls: 123, exclsPct: 12.9, qmarks: 101, qmarksPct: 10.6,
+      ellipsis: 107, ellipsisPct: 11.3, smiles: 42, smilesPct: 4.4, emoji: 2,
+      politePct: 3.5, spicyPct: 3.4, links: 11, food: 28, drinks: 22, travel: 16
     },
-    partner: 'Аня (59×) и Саша Быков (48×)',
-    sigWords: ['включено (4/4)', 'евро (6/9)', 'дети (10/16)', 'доброе утро (4/13)']
+    partner: 'Саша Быков (231×) и Саша Рубанов (100×)',
+    sigWords: ['дёня (6/6)', 'братан (8/10)', 'норм (11/15)', 'кумом (13/23)', 'многоточия (107×)']
   },
   {
     id: 'denis',
@@ -1475,64 +1460,86 @@ const FRIENDS = [
     emoji: '🌵',
     color: 'linear-gradient(135deg, #00bbf9, #00f5d4)',
     barColor: '#00bbf9',
-    msgs: 159,
-    title: 'Хранитель Мудрости (он же Пахан)',
-    nicknames: ['👑 Звезда упоминаний #1 (69×)', '📚 Главный Писатель (63.2%)', '📝 Мастер Монолога (44.6 симв.)', '🙂 Король скобки «)» (42.8%)', '🦉 Ночной процент #1 (13.2%)'],
-    fact: 'Парадокс чата: пишет реже всех (4.7%), но говорят о нём ЧАЩЕ ВСЕХ (69 упоминаний!). Самый богатый словарь, 0 ссылок, 0 эмодзи — чистый олдскул и харизма.',
+    msgs: 752,
+    title: 'Хранитель Мудрости (он же Пахан и Пилот Мотоблока)',
+    nicknames: ['👑 Звезда упоминаний #1 (214×)', '📝 Мастер Монолога (42.3 симв.)', '🙂 Король скобки «)» (47.6%)', '🚫 Анти-Спамер (1 ссылка!)', '🚜 Пилот «Теслы»'],
+    fact: 'Главный феномен двух чатов: его упоминают ЧАЩЕ ВСЕХ (214 раз!), у него самые длинные развёрнутые тексты (42.3 симв.), скобка «)» почти в каждом втором сообщении и ровно 1 ссылка за 5 лет!',
     stats: {
-      words: 1077, avgLen: 44.6, lexDiv: 63.2, oneWord: 5.7,
-      night: 20, nightPct: 13.2, morning: 5, morningPct: 3.3,
-      peak: '16:00 • Сб', starts: 15, closes: 20, burst: 3, fastPct: 23.3,
-      mentioned: 69, excls: 3, exclsPct: 1.9, qmarks: 21, qmarksPct: 13.2,
-      ellipsis: 6, ellipsisPct: 3.8, smiles: 68, smilesPct: 42.8, emoji: 0,
-      politePct: 3.8, spicyPct: 2.5, links: 0, food: 3, drinks: 4, travel: 6
+      words: 4831, avgLen: 42.3, lexDiv: 47.7, oneWord: 8.4,
+      night: 36, nightPct: 5.2, morning: 32, morningPct: 4.6,
+      peak: '20:00 • Вт', starts: 40, closes: 80, burst: 8, fastPct: 28.9,
+      mentioned: 214, excls: 10, exclsPct: 1.3, qmarks: 110, qmarksPct: 14.6,
+      ellipsis: 13, ellipsisPct: 1.7, smiles: 358, smilesPct: 47.6, emoji: 16,
+      politePct: 2.9, spicyPct: 1.7, links: 1, food: 23, drinks: 19, travel: 25
     },
-    partner: 'Саша Быков (41×) и Саша Рубанов (32×)',
-    sigWords: ['болен (3/3)', 'смогу (3/6)', 'олдскул «)» (43%)', '0 эмодзи', '0 ссылок']
+    partner: 'Саша Рубанов (208×) и Саша Быков (185×)',
+    sigWords: ['ясно (5/7)', 'смогу (6/12)', 'скобка «)» (47.6%)', 'пик: Вторник', '1 ссылка за 5 лет']
+  },
+  {
+    id: 'dasha',
+    name: 'Даша',
+    fullName: 'Дарья Быкова',
+    emoji: '✨',
+    color: 'linear-gradient(135deg, #f15bb5, #9b5de5)',
+    barColor: '#f15bb5',
+    msgs: 705,
+    title: 'Дерзкая Искра, Снайпер Краткости и Лингвист #1',
+    nicknames: ['📚 Богатейший словарь (49.4%)', '🎯 Снайпер краткости (23.7%)', '🕊️ Самый Вежливый (4.8%)', '⚡ Быстрый ответ #2 (29.9%)', '🎬 Автор «Терминатора в Малиновке»'],
+    fact: 'Уникальное сочетание: одновременно #1 по богатству словаря (49.4%), #1 по вежливости (4.8%) и #1 по краткости (почти каждое четвёртое сообщение — 1 слово!). Пиковый день — Среда.',
+    stats: {
+      words: 2497, avgLen: 23.5, lexDiv: 49.4, oneWord: 23.7,
+      night: 17, nightPct: 2.6, morning: 36, morningPct: 5.4,
+      peak: '21:00 • Ср', starts: 47, closes: 45, burst: 8, fastPct: 29.9,
+      mentioned: 134, excls: 5, exclsPct: 0.7, qmarks: 80, qmarksPct: 11.6,
+      ellipsis: 4, ellipsisPct: 0.6, smiles: 4, smilesPct: 0.6, emoji: 11,
+      politePct: 4.8, spicyPct: 0.7, links: 20, food: 10, drinks: 10, travel: 17
+    },
+    partner: 'Аня (116×) и Наташа (115×)',
+    sigWords: ['ээээ (5/6)', 'евро (6/11)', 'черника', 'пик: Среда', 'добрый вечер']
   }
 ];
 
 const FRIEND_MAP = Object.fromEntries(FRIENDS.map(f => [f.id, f]));
 
-// ===================== 20 CHAT OSCAR AWARDS (FOR NAMING CHARACTERS!) =====================
+// ===================== 20 CHAT OSCAR AWARDS (UNIFIED 2 CHATS, 10,171 MSGS!) =====================
 const AWARDS = [
-  { icon: '👑', title: 'Главная Звезда Обсуждений', winner: 'denis', val: '69 упоминаний', sub: 'Пишет реже всех, но именно его друзья вспоминают и зовут чаще всех в чате!', runner: '2-е место: Даша (46×), Саша Быков (43×)' },
-  { icon: '🎙️', title: 'Главный Диктор Чата', winner: 'bykov', val: '994 сообщ.', sub: 'Почти треть всех сообщений компании (29.2%) и 3 864 написанных слова!', runner: '2-е место: Аня (779), Андрей (436)' },
-  { icon: '🏁', title: '«Последнее Слово За Мной»', winner: 'bykov', val: '91 день', sub: '91 раз именно его сообщение закрывало переписку дня (вдвое чаще остальных!).', runner: '2-е место: Аня (45), Саша Рубанов (26)' },
-  { icon: '🌅', title: 'Главный Будильник и Жаворонок', winner: 'anya', val: '82 старта', sub: '82 раза открывала новый день, 68 утренних сообщений — и всего 3 ночных за 5.5 лет!', runner: '2-е место: Саша Быков (65), Андрей (25)' },
-  { icon: '⚡', title: 'Молниеносный Ответчик', winner: 'bykov', val: '29.1% ≤1 мин', sub: '289 раз ответил другу меньше чем за 60 секунд — всегда на страже чата!', runner: '2-е место: Даша (26.3%), Наташа (24.3%)' },
-  { icon: '📚', title: 'Главный Писатель и Лингвист', winner: 'denis', val: '63.2% уник.', sub: 'Самый богатый словарный запас и самые длинные тексты в среднем (44.6 символа)!', runner: '2-е место: Наташа (60.3%), Даша (56.3%)' },
-  { icon: '🙂', title: 'Король Олдскульной Скобки «)»', winner: 'denis', val: '42.8% сообщ.', sub: 'Почти половина сообщений со скобкой «)» — и ровно 0 графических эмодзи за 5.5 лет!', runner: '2-е место: Саша Рубанов (21.2%), Наташа (15.0%)' },
-  { icon: '🔫', title: 'Главный Пулемётчик', winner: 'andrey', val: '11 подряд', sub: 'Рекорд по самой длинной неперебитой серии сообщений подряд (ночь 9 августа 2026)!', runner: '2-е место: Аня (10), Быков и Даша (по 8)' },
-  { icon: '🌙', title: 'Ночной Дозор', winner: 'andrey', val: '45 ночей', sub: 'Больше всех сообщений с полуночи до 5 утра (а по доле ночных #1 — Денис с 13.2%!)', runner: '2-е место: Саша Быков (37), Денис (20)' },
-  { icon: '🤔', title: 'Философ Многоточий «...»', winner: 'andrey', val: '6.7% (29×)', sub: 'Мастер интриги и драматической паузы. Для сравнения — у Ани ровно 0 многоточий!', runner: '2-е место: Денис (3.8%), Саша Рубанов (3.4%)' },
-  { icon: '❗', title: 'Энерджайзер Чата', winner: 'rubanov', val: '15.4% с «!»', sub: '64 сообщения с восклицательным знаком — почти вдвое больше ближайшего соперника!', runner: '2-е место: Андрей (8.7%), Денис (1.9%)' },
-  { icon: '❓', title: 'Главный Следователь («Почемучка»)', winner: 'rubanov', val: '20.9% с «?»', sub: '87 вопросительных сообщений — каждое пятое сообщение со знаком вопроса!', runner: '2-е место: Наташа (17.3%), Денис (13.2%)' },
-  { icon: '😇', title: 'Эталон Культуры Речи', winner: 'natasha', val: '0.0% грубости', sub: 'Единственная в чате с идеальным нулём крепких словечек — побеждает чистой иронией!', runner: '2-е место: Даша (0.7%), Аня (1.2%)' },
-  { icon: '🕊️', title: 'Самый Вежливый Персонаж', winner: 'dasha', val: '4.5% вежл.', sub: 'Чемпион по «добрый день», «спасибо» и «пожалуйста» — даже в спорах про богатеев!', runner: '2-е место: Денис (3.8%), Аня и Андрей (3.7%)' },
-  { icon: '🎯', title: 'Снайпер Лаконичности', winner: 'dasha', val: '21.0% (1 слово)', sub: 'Каждое пятое сообщение — ровно одно слово. Краткость — сестра таланта!', runner: '2-е место: Андрей (20.2%), Наташа (15.4%)' },
-  { icon: '🌶️', title: 'Самый Экспрессивный («С перчиком»)', winner: 'andrey', val: '3.0% перчика', sub: 'Говорит прямо, душевно и без лишних фильтров!', runner: '2-е место: Денис (2.5%), Саша Рубанов (2.4%)' },
-  { icon: '🍢', title: 'Шеф-Повар и Главный Гурман', winner: 'anya', val: '57 про еду', sub: 'Шашлык (14/19), торты (7/13), картошка, арбузы — накормит всю компанию!', runner: '2-е место: Саша Быков (23), Андрей (16)' },
-  { icon: '🤣', title: 'Королева Эмодзи', winner: 'anya', val: '78 эмодзи', sub: 'Абсолютный рекорд (любимый — 🤣 16 раз!). Почти не использует скобки «)».', runner: '2-е место: Саша Рубанов (54), Быков (19)' },
-  { icon: '🎵', title: 'Медиа-Монополист (TikTok)', winner: 'bykov', val: '24/24 TikTok', sub: '100% всех TikTok-ссылок и 55 ссылок всего (больше, чем у всех остальных вместе!).', runner: 'Instagram #1: Даша (11) • YouTube #1: Наташа (7/9)' },
-  { icon: '🧳', title: 'Туроператор и Сомелье', winner: 'bykov', val: '51 отдых / 19 бар', sub: '#1 по теме путешествий/моря (51) и напитков (19), и 100% монополия на «самогон»!', runner: 'Отдых #2: Аня (33) • Напитки #2: Рубанов (13)' }
+  { icon: '👑', title: 'Главная Звезда Обсуждений', winner: 'denis', val: '214 упоминаний', sub: 'На 6-м месте по числу сообщений, но именно его друзья вспоминают и зовут ЧАЩЕ ВСЕХ в двух чатах!', runner: '2-е место: Наташа (174×), Саша Быков (170×)' },
+  { icon: '🎙️', title: 'Главный Диктор Двух Чатов', winner: 'bykov', val: '2 695 сообщ.', sub: 'Больше четверти всей переписки (26.5%) и 10 959 написанных слов — абсолютный #1 в обоих чатах!', runner: '2-е место: Аня (2 070), Саша Рубанов (1 661)' },
+  { icon: '🏁', title: '«Последнее Слово За Мной»', winner: 'bykov', val: '234 дня', sub: '234 раза именно его сообщение ставило финальную точку переписки дня!', runner: '2-е место: Аня (191), Саша Рубанов (141)' },
+  { icon: '🌅', title: 'Главный Будильник и Жаворонок', winner: 'anya', val: '266 стартов', sub: '266 раз открывала новый день, 174 утренних сообщения (8.8%) и пик активности в 11:00 утра!', runner: '2-е место: Саша Быков (202), Наташа (155)' },
+  { icon: '⚡', title: 'Молниеносный Ответчик', winner: 'bykov', val: '30.6% ≤1 мин', sub: '825 раз ответил другу меньше чем за 60 секунд — всегда на страже чата!', runner: '2-е место: Даша (29.9%), Денис (28.9%)' },
+  { icon: '📚', title: 'Главный Лингвист (Словарь #1)', winner: 'dasha', val: '49.4% уник.', sub: 'Почти каждое второе слово — уникальное! Абсолютный рекорд лексического разнообразия.', runner: '2-е место: Денис (47.7%), Наташа (43.7%)' },
+  { icon: '📝', title: 'Мастер Развёрнутого Монолога', winner: 'denis', val: '42.3 симв.', sub: 'Самые длинные и вдумчивые сообщения в компании (вдвое длиннее, чем у Даши)!', runner: '2-е место: Саша Рубанов (40.8), Наташа (32.7)' },
+  { icon: '🙂', title: 'Король Олдскульной Скобки «)»', winner: 'denis', val: '47.6% сообщ.', sub: 'Почти в КАЖДОМ ВТОРОМ сообщении ставит добрую скобку «)» (358 раз на 752 сообщения)!', runner: '2-е место: Саша Рубанов (43.0%, 695 шт.), Наташа (21.9%)' },
+  { icon: '🔫', title: 'Главный Пулемётчик', winner: 'anya', val: '13 подряд', sub: 'Рекорд двух чатов по самой длинной очереди сообщений подряд (27 ноября 2023 в «Группе лучших»)!', runner: '2-е место: Андрей (11 подряд), Быков/Даша/Денис (8)' },
+  { icon: '🌙', title: 'Ночной Дозор', winner: 'andrey', val: '77 ночей (8.2%)', sub: '#1 и по числу, и по доле ночных сообщений (00–05 утра), а пик его активности — 22:00!', runner: '2-е место по доле: Денис (5.2%), Наташа (3.3%)' },
+  { icon: '🤔', title: 'Философ Многоточий «...»', winner: 'andrey', val: '11.3% (107×)', sub: 'Втрое чаще всех держит драматическую паузу... Для контраста — у Ани ровно 0 многоточий!', runner: '2-е место: Саша Рубанов (3.6%), Наташа (2.4%)' },
+  { icon: '❗', title: 'Энерджайзер Чата', winner: 'rubanov', val: '14.3% (231×)', sub: '231 сообщение с восклицательным знаком «!» — абсолютный лидер по заряду эмоций!', runner: '2-е место: Андрей (12.9%, 123×), у остальных ≤2%' },
+  { icon: '❓', title: 'Главный Следователь («Почемучка»)', winner: 'natasha', val: '19.9% с «?»', sub: 'Каждое пятое сообщение — вопрос! А в абсолютных цифрах #1 Саша Рубанов (314 вопросов!).', runner: '2-е место: Саша Рубанов (19.4%), Денис (14.6%)' },
+  { icon: '😇', title: 'Эталон Культуры Речи', winner: 'natasha', val: '0.3% грубости', sub: 'Практически идеальная чистота речи на 1 325 сообщений — побеждает чистой иронией!', runner: '2-е место: Даша (0.7%), Саша Быков (1.6%)' },
+  { icon: '🕊️', title: 'Самый Вежливый Персонаж', winner: 'dasha', val: '4.8% вежл.', sub: 'Чемпион по «добрый вечер», «спасибо» и «пожалуйста» за 5.5 лет!', runner: '2-е место: Аня (4.2%), Андрей (3.5%)' },
+  { icon: '🎯', title: 'Снайпер Лаконичности', winner: 'dasha', val: '23.7% (1 слово)', sub: 'Почти каждое четвёртое сообщение — ровно одно слово. Краткость — сестра таланта!', runner: '2-е место: Андрей (18.9%), Саша Быков (13.1%)' },
+  { icon: '🌶️', title: 'Самый Экспрессивный («С перчиком»)', winner: 'andrey', val: '3.4% перчика', sub: 'Говорит прямо, душевно и без лишних фильтров (и всего 2 эмодзи на 963 сообщения!).', runner: '2-е место: Саша Рубанов (2.3%), Аня (1.8%)' },
+  { icon: '🍢', title: 'Шеф-Повар и Главный Гурман', winner: 'anya', val: '104 еда / 77 бар', sub: '#1 одновременно по теме еды (104, включая 18/24 «шашлыков») И по теме напитков (77)!', runner: '2-е место: Саша Быков (73 еда / 74 бар)' },
+  { icon: '🤣', title: 'Королева Эмодзи и Instagram', winner: 'anya', val: '241 эмодзи / 57 IG', sub: 'Абсолютный рекорд по смайликам (🤣 — 44 раза!) и 57 ссылок на Instagram!', runner: 'Эмодзи #2: Наташа (111) • Анти-рекорд: Андрей (2!)' },
+  { icon: '🎵', title: 'Медиа-Монополист (TikTok & Туры)', winner: 'bykov', val: '95 TikTok / 97 тур', sub: '94% всех TikTok-ссылок компании (95 из 101!), 164 ссылки всего и #1 по теме отдыха (97)!', runner: 'YouTube #1: Наташа (39) • Анти-спам: Денис (1 ссылка)' }
 ];
 
 // ===================== 16 INTERACTIVE LEADERBOARD METRICS =====================
 const METRICS = [
-  { id: 'msgs', label: '💬 Сообщений', unit: '', caption: 'Общее количество текстовых сообщений в чате за 2021–2026 гг.', fn: f => f.msgs },
+  { id: 'msgs', label: '💬 Сообщений', unit: '', caption: 'Общее количество текстовых сообщений в ДВУХ чатах за 2021–2026 гг. (всего 10 171)', fn: f => f.msgs },
   { id: 'mentioned', label: '👑 Упоминания', unit: '×', caption: 'Сколько раз этого человека упоминали другие друзья (главная звезда обсуждений!)', fn: f => f.stats.mentioned },
   { id: 'avgLen', label: '📝 Средняя длина', unit: ' симв.', caption: 'Средняя длина одного сообщения (без ссылок и копипаст)', fn: f => f.stats.avgLen },
   { id: 'lexDiv', label: '📚 Словарь (%)', unit: '%', caption: 'Богатство речи: процент уникальных слов от всех написанных слов', fn: f => f.stats.lexDiv },
   { id: 'fastPct', label: '⚡ Ответ ≤1 мин', unit: '%', caption: 'Доля сообщений, отправленных в ответ другу в течение 1 минуты', fn: f => f.stats.fastPct },
-  { id: 'starts', label: '🌅 Старт дня', unit: '×', caption: 'Сколько раз человек первым открывал переписку нового дня', fn: f => f.stats.starts },
+  { id: 'starts', label: '🌅 Старт дня', unit: '×', caption: 'Сколько раз человек первым открывал переписку нового дня (в обоих чатах)', fn: f => f.stats.starts },
   { id: 'closes', label: '🏁 Последнее слово', unit: '×', caption: 'Сколько раз сообщение человека оставалось последним за день', fn: f => f.stats.closes },
   { id: 'night', label: '🌙 Ночь (00–05)', unit: '', caption: 'Количество сообщений, отправленных с полуночи до 5:59 утра', fn: f => f.stats.night },
   { id: 'morning', label: '☀️ Утро (06–09)', unit: '', caption: 'Количество сообщений, отправленных с 6:00 до 9:59 утра', fn: f => f.stats.morning },
   { id: 'exclsPct', label: '❗ Восклицания', unit: '%', caption: 'Процент сообщений с восклицательным знаком «!»', fn: f => f.stats.exclsPct },
   { id: 'qmarksPct', label: '❓ Вопросы', unit: '%', caption: 'Процент сообщений со знаком вопроса «?»', fn: f => f.stats.qmarksPct },
   { id: 'smilesPct', label: '🙂 Скобки «)»', unit: '%', caption: 'Процент сообщений с текстовой улыбкой «)»', fn: f => f.stats.smilesPct },
-  { id: 'emoji', label: '🤣 Эмодзи', unit: '', caption: 'Общее количество графических эмодзи за 5.5 лет', fn: f => f.stats.emoji },
+  { id: 'emoji', label: '🤣 Эмодзи', unit: '', caption: 'Общее количество графических эмодзи за 5.5 лет (2 чата)', fn: f => f.stats.emoji },
   { id: 'politePct', label: '🕊️ Вежливость', unit: '%', caption: 'Доля сообщений с вежливыми словами («спасибо», «доброе утро», «пожалуйста»)', fn: f => f.stats.politePct },
   { id: 'oneWord', label: '🎯 Краткость', unit: '%', caption: 'Процент сообщений, состоящих ровно из одного короткого слова', fn: f => f.stats.oneWord },
   { id: 'burst', label: '🔫 Серия подряд', unit: '×', caption: 'Рекорд сообщений подряд от одного автора без перебивания', fn: f => f.stats.burst }
@@ -1545,36 +1552,36 @@ const ROUNDS = [
     id: 1,
     icon: '💬',
     name: 'Кто это сказал?',
-    short: 'Цитаты из чата',
-    desc: 'Семь золотых реальных фраз из переписки 2024–2026 годов. По одной легенде на каждого участника «Великолепной Семёрки»!'
+    short: 'Цитаты 2021–2026',
+    desc: 'Сотни золотых реальных фраз из ДВУХ ваших чатов («Великолепная семёрка» + «Группа лучших») за 2021–2026 годы!'
   },
   {
     id: 2,
     icon: '📊',
-    name: 'Чат в цифрах (2021–2026)',
+    name: '2 чата в цифрах (10 171)',
     short: 'Статистика за 5.5 лет',
-    desc: 'Сухая математика по 3 470 сообщениям за 5.5 лет. Кто спит крепче всех, кто король TikTok, а кто принципиально не шлёт ссылки?'
+    desc: 'Точная математика по 10 171 сообщению из двух чатов: кто король TikTok (95/101), у кого 2 эмодзи за 5 лет, а кого упоминают чаще всех?'
   },
   {
     id: 3,
     icon: '🔥',
     name: 'Легендарные истории',
     short: 'Угадай героя',
-    desc: 'Вспоминаем главные сюжеты: от озера в 2024-м и поездки в Турцию до «казино» на Немиге и «Миссии День Рождения»!'
+    desc: 'Главные легенды за 5 лет: от мотоблока-Теслы, задачки про черепах и «пылесосит потолок» до турецких ночей и «Доярки»!'
   },
   {
     id: 4,
     icon: '✍️',
     name: 'Продолжи фразу из чата',
     short: '4 варианта концовки',
-    desc: 'Начало сообщения реальное, а вот концовку нужно выбрать из 4 вариантов. Осторожно: ваши реальные шутки смешнее любых выдумок!'
+    desc: 'Начало сообщения реальное (2023–2026), а концовку нужно выбрать из 4 вариантов. Ваши реальные панчлайны смешнее любых выдумок!'
   },
   {
     id: 5,
     icon: '🎭',
     name: 'Было или выдумка?',
     short: 'Правда / Ложь',
-    desc: 'Финальный блиц! Я смешал абсолютно реальные безумные моменты из вашего чата со своими выдумками. Сможете отличить?'
+    desc: 'Финальный блиц! Реальные безумные моменты из «Группы лучших» и «Семёрки» вперемешку с хитрой выдумкой.'
   }
 ];
 
@@ -1680,9 +1687,10 @@ function tickConfetti() {
 }
 
 // ===================== STATE =====================
-const SEEN_KEY = 'semerka_seen_v1';
+const SEEN_KEY = 'semerka_seen_v2';
 let mode = 'coop'; // 'coop' | 'teams'
 let sessionLen = 25; // 15 | 25 | 35 | 0 (all fresh)
+let eraFilter = 'mix'; // 'mix' | 'retro' | 'fresh'
 let timerSeconds = 0;
 let selectedRounds = new Set([1, 2, 3, 4, 5]);
 let seenIds = loadSeenIds();
@@ -1738,9 +1746,16 @@ function shuffle(arr) {
   return a;
 }
 
+function matchesEra(q) {
+  if (eraFilter === 'mix' || q.round === 2) return true;
+  const yr = q.year || 2026;
+  return eraFilter === 'retro' ? yr <= 2025 : yr >= 2026;
+}
+
 function updateFreshStats() {
-  const total = QUESTIONS.length;
-  const fresh = QUESTIONS.filter(q => !seenIds.has(q.id)).length;
+  const pool = QUESTIONS.filter(matchesEra);
+  const total = pool.length;
+  const fresh = pool.filter(q => !seenIds.has(q.id)).length;
   const seenCnt = total - fresh;
   const tEl = document.getElementById('stat-total-q');
   const fEl = document.getElementById('stat-fresh-q');
@@ -1756,7 +1771,7 @@ function updateFreshStats() {
   ROUNDS.forEach(r => {
     const el = document.getElementById('rcnt-' + r.id);
     if (!el) return;
-    const allR = QUESTIONS.filter(q => q.round === r.id);
+    const allR = pool.filter(q => q.round === r.id);
     const freshR = allR.filter(q => !seenIds.has(q.id)).length;
     el.textContent = seenCnt > 0 ? `${freshR}/${allR.length} нов.` : `${allR.length} вопр.`;
   });
@@ -1833,6 +1848,12 @@ function setMode(m) {
 function setSessionLen(n) {
   sessionLen = n;
   [15, 25, 35, 0].forEach(v => document.getElementById('len-' + v).classList.toggle('active', v === n));
+}
+
+function setEra(e) {
+  eraFilter = e;
+  ['mix', 'retro', 'fresh'].forEach(k => document.getElementById('era-' + k).classList.toggle('active', k === e));
+  updateFreshStats();
 }
 
 function setTimer(sec) {
@@ -1977,9 +1998,8 @@ function renderBarChart(targetId, captionId = null) {
 }
 
 // ===================== GAME ENGINE =====================
-function pickBalancedFromPool(pool, count) {
+function pickBalancedByFriend(pool, count) {
   if (count <= 0 || pool.length <= count) return shuffle(pool);
-  // Balance across friends if these are friend-answer questions
   if (pool[0] && pool[0].type === 'friend') {
     const buckets = {};
     for (const q of shuffle(pool)) {
@@ -2001,6 +2021,27 @@ function pickBalancedFromPool(pool, count) {
     return shuffle(picked);
   }
   return shuffle(pool).slice(0, count);
+}
+
+function pickBalancedFromPool(pool, count) {
+  if (count <= 0 || pool.length <= count) return shuffle(pool);
+  // In 'mix' mode, balance ~60% retro (2021-2025) and ~40% fresh (2026) when both exist!
+  if (eraFilter === 'mix') {
+    const retro = pool.filter(q => (q.year || 2026) <= 2025);
+    const fresh = pool.filter(q => (q.year || 2026) >= 2026);
+    if (retro.length > 0 && fresh.length > 0) {
+      const wantRetro = Math.min(retro.length, Math.round(count * 0.6));
+      const wantFresh = Math.min(fresh.length, count - wantRetro);
+      const rem = count - wantRetro - wantFresh;
+      const finalRetro = wantRetro + (retro.length - wantRetro >= rem ? rem : 0);
+      const finalFresh = count - finalRetro;
+      return shuffle([
+        ...pickBalancedByFriend(retro, finalRetro),
+        ...pickBalancedByFriend(fresh, finalFresh)
+      ]);
+    }
+  }
+  return pickBalancedByFriend(pool, count);
 }
 
 function cloneWithShuffledOptions(q) {
@@ -2033,7 +2074,7 @@ function buildSessionDeck() {
 
   const out = [];
   for (const rId of activeRounds) {
-    const allR = QUESTIONS.filter(q => q.round === rId);
+    const allR = QUESTIONS.filter(q => q.round === rId && matchesEra(q));
     const freshR = allR.filter(q => !seenIds.has(q.id));
     const oldR = allR.filter(q => seenIds.has(q.id));
     const need = quotas[rId];
@@ -2330,9 +2371,10 @@ function revealAnswer(selectedVal, selectedBtn, isTeamsMode, timedOut = false) {
 
   // Render Viber proof card
   const proofEl = document.getElementById('viber-proof');
+  const chatLabel = q.chat === '2 чата • Статистика' ? '2 чата (10 171 сообщ.)' : `«${q.chat || 'Великолепная семёрка'}»`;
   proofEl.innerHTML = `
     <div class="viber-proof-header">
-      <span>📱 Пруф из Viber • «Великолепная семерка»</span>
+      <span>📱 Пруф из Viber • ${esc(chatLabel)}</span>
       <span class="viber-date-pill">${esc(q.proofDate)}</span>
     </div>
     <div class="viber-msgs">
